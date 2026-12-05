@@ -1,39 +1,81 @@
-# 机场订阅2027 · Airport Subscription 2027
+# 机场订阅2027 · 机场订阅推荐与使用指南
 
-https://jichangdingyue2027.blog/ 的静态网站源码。Astro + TypeScript（strict）+ Tailwind CSS + React Islands + Content Collections + Pagefind，目标托管 Cloudflare Pages。
+> 连接网络，从选择合适的订阅开始。
+>
+> 网站：<https://jichangdingyue2027.blog/> ｜ 资料核查日期：2026-12-03
 
-## 常用命令
+**推广披露：本页的机场注册链接均为推广链接，经链接注册购买时本项目可能获得佣金。排列顺序是编辑推荐顺序，不是测速排名。**
 
-```powershell
-npm install
-```
+## 关于机场订阅
 
-```powershell
-npm run dev
-```
+“机场”是中文用户对代理服务商的俗称，“机场订阅”指向服务商购买的一段时间或一定流量的使用权限。常见的交付方式有两种：一种是下载服务商的官方客户端，登录账号就能用；另一种是在用户面板拿到一条订阅链接，导入 Clash、Shadowrocket 等第三方客户端。
 
-```powershell
-npm run verify
-```
+两者并不等同。能用官方客户端，不代表能导入第三方软件。本页收录的 20 家里，有的写明提供订阅，有的需要联系客服，有的只支持官方客户端，还有的资料只写“不推荐使用”，无法确认能否领取。如果你必须使用某个客户端，请在付款前向客服问清楚。
 
-| 命令 | 作用 |
-|---|---|
-| `npm run import` | 解析 `imports/airport-md/*.md` → `src/data/airports/` |
-| `npm run images` | 测试图转 WebP |
-| `npm run validate` | 数据校验，更新 `docs/DATA-VALIDATION-REPORT.md` |
-| `npm run check` / `lint` / `test` | 类型检查 / ESLint / 单元测试 |
-| `npm run build` | 校验 + 构建 + 搜索索引 + Sitemap |
-| `npm run seo:audit` | 检查 dist 并更新 `docs/SEO-AUDIT.md` |
-| `node scripts/seo-audit/keyword-map.mjs` | 更新关键词与 URL 清单 |
-| `npm run indexnow` | IndexNow 演练；`npm run indexnow -- --submit` 实际提交 |
+### 怎么挑选
 
-站内搜索只在 `npm run build` 之后（`npm run preview` 或线上）可用。
+1. **先定硬条件**：用什么设备和客户端、需要什么协议、是否必须有订阅链接。
+2. **估算流量**：只浏览网页和使用 AI 工具消耗较少，长时间看高清视频消耗很大。可用[流量计算器](https://jichangdingyue2027.blog/tools/traffic-calculator/)估一估。
+3. **换算价格**：把年付换成月均，把一次性流量包按总量算每 GB 单价，两类不要直接相比。
+4. **看清规则**：流量是否每月重置、限不限设备、能否退款、优惠码适用哪些套餐。
+5. **先短后长**：首次购买选月付或最小套餐，在自己常用的时段连续用几天，再考虑长周期。
 
-## 目录
+### 订阅链接要像密码一样保管
 
-- `imports/` 原始资料与人工整理项（`curation.json`）
-- `src/data/` 结构化数据；`src/content/articles/` 文章（Markdown / MDX）
-- `src/lib/` 价格、匹配、工具计算逻辑；`tests/` 单元测试
-- `src/pages/` 路由；`docs/` 项目文档
+订阅链接通常带有识别账号的令牌，别人拿到就可能消耗你的流量。不要发到群聊和截图里，不要粘贴到来历不明的在线转换网站，怀疑泄露时立刻在面板重置。客户端请只从品牌官网或开源项目的官方发布页下载。
 
-原始资料目录 `imports/` 与内部报告只保存在站长本机，不在本仓库中；没有它们仍可构建网站，但无法执行 `npm run import` 和 `npm run images`。请自行备份。
+### 关于实测数据
+
+本项目收录的节点延迟与测速记录来自站长提供的材料和品牌方测速，都带有日期或时段。延迟不等于下载速度，一次记录也不代表长期稳定，不同时段的数据不能直接排名。
+
+## 编辑首要推荐：灵动云
+
+资料标注成立于 2026 年 7 月。周期套餐为 IEPL 专线配 BGP 调度，覆盖 5 个地区 60 个节点，以官方客户端为主要入口，月付 ¥20 起且可选最长三年付。
+
+订阅政策：订阅链接与第三方客户端导入须通过客服渠道确认；品牌概述称符合条件的高流量套餐可申请，具体门槛资料未列明。
+
+**[注册灵动云（推广链接）](https://varnexa.lingdongaff.com/#/?code=kvkETGFJ)** ｜ [查看灵动云订阅档案](https://jichangdingyue2027.blog/subscriptions/lingdong/)
+
+## 20 家机场注册入口（推广链接）
+
+价格为最低月付周期套餐的标价与每月流量；实付金额、优惠码是否生效以品牌结算页为准。
+
+| 序号 | 机场 | 最低月付 | 订阅政策 | 优惠码 | 注册链接 |
+|---|---|---|---|---|---|
+| 1 | **灵动云** | ¥20 / 100 GB | 需联系客服获取 | `ld888`<br><sub>8 折；适用：拂风、驭浪、破晓、凌霄四档周期套餐；不适用：穿云、不限时流量包、至尊私人定制</sub> | [注册灵动云](https://varnexa.lingdongaff.com/#/?code=kvkETGFJ) |
+| 2 | **暮光加速** | ¥20 / 120 GB | 无法确认（品牌不推荐用订阅链接） | `mm88`<br><sub>8 折；适用：周期套餐；不适用：年付轻量版</sub> | [注册暮光加速](https://varnexa.twilightaff.com/#/?code=8zm4oNsw) |
+| 3 | **微风网络** | ¥25 / 200 GB | 仅官方客户端 | `weifeng90`<br><sub>9 折；适用：乘风、破风、御风；不适用：清风、微风·不限时、信风·不限时、长风·不限时</sub> | [注册微风网络](https://edp01.breezenetaff.com/#/?code=x2GbcDWz) |
+| 4 | **飞猫云** | ¥25 / 150 GB | 支持第三方订阅（品牌不推荐用订阅链接） | `flycat888`<br><sub>8 折；适用：季付及以上周期套餐；不适用：月付；新用户专享</sub> | [注册飞猫云](https://flycat1.flycatvipaff.cc/#/?code=N50J15HY) |
+| 5 | **大佬云** | ¥19.99 / 120 GB | 支持第三方订阅（品牌不推荐用订阅链接） | `dly888`<br><sub>7 折；适用：所有套餐；一次性使用</sub> | [注册大佬云](https://a01vipaff.dalaoyunaff.com/#/?code=9xplPtHj) |
+| 6 | **飞V** | ¥25 / 150 GB | 仅官方客户端 | `fly20`<br><sub>8 折；适用：入门、进阶、高端、商业四档周期套餐；不适用：年付标准轻量版、不限时流量包、独享黄金专线；新用户首单专享，每个账号限用一次</sub> | [注册飞V](https://varnexa.flyvaff.com/#/?code=l8EXSlJz) |
+| 7 | **浪网** | ¥30 / 150 GB | 仅官方客户端 | `lw888`<br><sub>8 折；新用户首单专享</sub> | [注册浪网](https://varnexa.wavenetaff.com/#/?code=FYTbyfNp) |
+| 8 | **隐形人** | ¥24 / 144 GB | 无法确认（品牌不推荐用订阅链接） | `yxr888`<br><sub>折扣以结算页为准</sub> | [注册隐形人](https://varnexa.invisibleaff.com/#/?code=ZpUDThgK) |
+| 9 | **梯子云** | ¥25 / 125 GB | 支持第三方订阅 | `tzy888`<br><sub>折扣以结算页为准</sub> | [注册梯子云](https://tiziy01.ladderaff.com/#/?code=LGBPYVFE) |
+| 10 | **无忧连接** | ¥19 / 100 GB | 仅官方客户端 | `wuyou666`<br><sub>8 折；不适用：MINI 链接</sub> | [注册无忧连接](https://wep01.worryfreeaff.com/#/?code=PQKobbDW) |
+| 11 | **Firefly** | ¥25 / 150 GB | 仅官方客户端 | `firefly`<br><sub>8 折；适用：Lite、Plus、Blaze、Nova；不适用：年付版；新用户专享</sub> | [注册Firefly](https://vip02.fireflyaff.com/#/?code=xoDD1QBg) |
+| 12 | **全球云** | ¥20 / 120 GB | 无法确认（品牌不推荐用订阅链接） | `qq88`<br><sub>8 折；不适用：独享私人专线节点</sub> | [注册全球云](https://n3oplhjnm.quanqiugttt1.club/#/?code=DY5IJGU0) |
+| 13 | **灵猫网络** | ¥25 / 150 GB | 仅官方客户端 | `lingmao`<br><sub>8 折；适用：Small、Big；不适用：年付小包</sub> | [注册灵猫网络](https://vip02.civetaff.com/#/?code=hYsychWj) |
+| 14 | **闪跃** | ¥24 / 150 GB | 无法确认（品牌不推荐用订阅链接） | `shanyue`<br><sub>8 折；适用：闪动、飞跃、瞬移、跃迁；不适用：闪跃年付版</sub> | [注册闪跃](https://vip02.flashleapaff.com/#/?code=lD8lLXqy) |
+| 15 | **跨界云** | ¥20 / 120 GB | 无法确认（品牌不推荐用订阅链接） | `kuajie`<br><sub>8 折；新用户专享</sub> | [注册跨界云](https://vip02.kuajieaff.com/#/?code=RRYaGiux) |
+| 16 | **Sogo云** | ¥25 / 150 GB | 仅官方客户端 | `SOGO10000`<br><sub>9 折</sub> | [注册Sogo云](https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM) |
+| 17 | **唯兔云** | ¥14.9 / 100 GB（限时档） | 仅官方客户端 | `rabbit`<br><sub>9 折；适用：普通版、进阶版、专业版、至尊版；不适用：年付版限量款、年付加强专线；新用户专享</sub> | [注册唯兔云](https://fast.v2yunvipaff.com/#/?code=5K47xDoS) |
+| 18 | **U1S1（有一说一）** | ¥20 / 120 GB | 无法确认（品牌不推荐用订阅链接） | `U1S1`<br><sub>8 折；不适用：就是好用包</sub> | [注册U1S1](https://pkdj7.vipaff.cc/#/?code=YChFoeTg) |
+| 19 | **光速云** | ¥23 / 138 GB | 无法确认（品牌不推荐用订阅链接） | `AMM`<br><sub>折扣以结算页为准</sub> | [注册光速云](https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A) |
+| 20 | **星岛梦** | ¥25 / 150 GB | 无法确认（品牌不推荐用订阅链接） | `nmw888`<br><sub>9 折；不适用：贴心小包；新用户专享</sub> | [注册星岛梦](https://vip05.xdmaffvip.com/#/?code=hwCvKvoe) |
+
+## 常见问题
+
+**机场订阅都支持 Clash 吗？**
+不是。只有品牌资料明确写出时才能确认，其余请先问客服。
+
+**能退款吗？**
+没有统一政策。有的品牌可通过工单申请，有的写明不支持，有的资料没有说明。付款前请阅读条款。
+
+**价格会变吗？**
+会。本页按核查日期整理，以官网结算页为准。
+
+请遵守所在地法律法规和各服务条款。本项目不是上述品牌的官方页面，订单、连接与售后问题请联系对应品牌客服。
+
+---
+
+开发与部署说明见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
