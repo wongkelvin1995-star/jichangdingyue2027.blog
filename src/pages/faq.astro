@@ -11,6 +11,6 @@ const topics = [...new Set(FAQ.map((f) => f.topic))];
   <div class="wrap section" data-pagefind-body>
     <p class="sr-only" data-pagefind-meta="category">常见问题</p>
     <nav class="chips mb-6">{topics.map((t) => <a class="chip" href={`#${t}`}>{t}</a>)}</nav>
-    {topics.map((t) => <section class="mb-8" id={t}><h2 class="mb-3">{t}问题</h2><Faq items={FAQ.filter((f) => f.topic === t)} /></section>)}
+    {topics.map((t) => <section class="mb-8" id={t}><h2 class="mb-3">{t}问题</h2><Faq items={FAQ.filter((f) => f.topic === t)} open /></section>)}
   </div>
 </Base>

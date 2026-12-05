@@ -28,7 +28,7 @@ const minMonthly = Math.min(...allOffers(brands).filter((o) => o.cycle === 'mont
 const regions = [...new Set(brands.flatMap((b) => b.regions))].length;
 const supportCount = (id: string) => brands.filter((b) => ['yes', 'contact', 'plan'].includes(b.clients[id]!)).length;
 const names = (list: typeof brands) => list.filter((b) => b.name);
-const homeFaq = [0, 2, 4, 14, 38].map((i) => FAQ[i]!);
+const faqTopics = [...new Set(FAQ.map((f) => f.topic))];
 const news = [
   { d: '2026-12-03', t: `品牌资料库更新，本站据此核查 ${brands.length} 个订阅档案。`, h: '/subscriptions/' },
   { d: '2026-11-29', t: '灵动云晚间 20:00–21:00 节点延迟记录：60 节点全部响应。', h: '/reports/lingdong/' },
@@ -150,7 +150,7 @@ const ecosystems = [
 
   <section class="section section-alt"><div class="wrap"><Head no="33 · 原创文章" title="订阅知识文章" href="/articles/" /><ArticleList list={articles.slice(0, 6)} /></div></section>
 
-  <section class="section"><div class="wrap"><Head no="34 · FAQ" title="机场订阅常见问题" href="/faq/" more="全部 40 问" /><Faq items={homeFaq} /></div></section>
+  <section class="section"><div class="wrap"><Head no="34 · FAQ" title="机场订阅常见问题" sub={`全部 ${FAQ.length} 问，按主题排列`} href="/faq/" more="FAQ 独立页" />{faqTopics.map((t) => <div class="mb-6"><h3 class="mb-3">{t}问题</h3><Faq items={FAQ.filter((f) => f.topic === t)} open /></div>)}</div></section>
 
   <section class="section"><div class="wrap"><div class="card card-dark !p-6"><Head no="35 · 数据与编辑说明" title="数据来源及编辑推荐说明" />
     <p>品牌资料与测试记录来自站长提供的材料（核查 {verifiedAt}），本站未逐项独立核实。编辑推荐顺序由站长指定；购买链接为推广链接，本站可能获得佣金。</p>
