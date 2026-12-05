@@ -1,0 +1,21 @@
+---
+import Status from './Status.astro';
+import { lowestMonthly, yuan } from '../../lib/pricing';
+import type { Brand } from '../../types';
+interface Props { brand: Brand; rank?: boolean; level?: 2 | 3 }
+const { brand, rank = false, level = 3 } = Astro.props;
+const low = lowestMonthly(brand);
+const H = `h${level}` as 'h2' | 'h3';
+---
+<article class="card">
+  <div class="flex items-center justify-between gap-2">
+    <span class="file-no">{brand.id}</span>
+    {rank && <span class="badge t-ok">编辑推荐 {String(brand.order).padStart(2, '0')}</span>}
+  </div>
+  <H class="!text-lg"><a href={`/subscriptions/${brand.slug}/`} class="text-ink">{brand.name}</a></H>
+  {low && <p><span class="price">{yuan(low.price)}</span> <span class="sub">/月起 · {low.plan.name} {low.plan.trafficGB} GB</span></p>}
+  <div><Status brand={brand} /></div>
+  <div class="chips">{brand.protocols.map((p) => <span class="chip">{p}</span>)}</div>
+  <p>{brand.summary}</p>
+  <div class="foot"><a class="btn btn-ghost" href={`/subscriptions/${brand.slug}/`}>{brand.shortName}订阅档案</a></div>
+</article>

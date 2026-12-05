@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import ArticleList from '../../components/common/ArticleList.astro';
+import { getArticles } from '../../lib/articles';
+const all = await getArticles();
+const cats = [...new Set(all.map((a) => a.data.category))];
+---
+<Base title="机场订阅原创文章中心" description="围绕机场订阅的原创文章：选购、客户端兼容、协议、价格计算、设备、故障与安全，按分类浏览全部内容。" crumbs={[{ name: '文章中心' }]}>
+  <PageHero kicker="订阅知识库" title="机场订阅原创文章" intro={`共 ${all.length} 篇，按主题分类。`} />
+  <div class="wrap section" data-pagefind-ignore>
+    <nav class="chips mb-8">{cats.map((c) => <a class="chip" href={`#${c}`}>{c}</a>)}</nav>
+    {cats.map((c) => <section class="mb-10" id={c}><h2 class="mb-4">{c}</h2><ArticleList list={all.filter((a) => a.data.category === c)} /></section>)}
+  </div>
+</Base>

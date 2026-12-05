@@ -1,0 +1,197 @@
+{
+  "id": "AS27-19",
+  "slug": "lightspeed",
+  "order": 19,
+  "name": "光速云",
+  "shortName": "光速云",
+  "nameEn": "LightSpeed",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "资料标注成立于 2020 年。月付套餐走 IEPL 专线、轻量版为 IPLC，VLESS 与 Shadowsocks，另有美国原生家宽 IP 定制套餐。",
+  "promoUrl": "https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A",
+  "founded": "2020 年",
+  "positioning": "专线机场，月付套餐 IEPL、轻量版 IPLC，有美国原生家宽 IP 定制",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+  "regionCounts": "香港 20、台湾 5、日本 10、新加坡 10、美国 10",
+  "lineType": "月付套餐为 IEPL 专线，轻量版为 IPLC 专线",
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": null,
+  "plans": [
+    {
+      "name": "极速版",
+      "group": "cycle",
+      "trafficGB": 138,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 23
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": null
+    },
+    {
+      "name": "流光版",
+      "group": "cycle",
+      "trafficGB": 220,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 34
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": null
+    },
+    {
+      "name": "量子版",
+      "group": "cycle",
+      "trafficGB": 450,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 68
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": null
+    },
+    {
+      "name": "无界版",
+      "group": "cycle",
+      "trafficGB": 900,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 130
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": null
+    },
+    {
+      "name": "轻量版",
+      "group": "annualPack",
+      "trafficGB": 59,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 99
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": null
+    },
+    {
+      "name": "不限时套餐",
+      "group": "traffic",
+      "trafficGB": 1000,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 680
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": null
+    },
+    {
+      "name": "定制套餐（美国原生家宽 IP，全 IPLC 专线接入）",
+      "group": "custom",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 680
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": null
+    }
+  ],
+  "longTermRules": [],
+  "trafficRules": [
+    "每 30 天自动刷新流量",
+    "所有套餐不限速",
+    "单节点最高 2.5 Gbps（品牌说明）"
+  ],
+  "devices": "不限设备，多端同时在线",
+  "systemsText": "Windows、macOS、iOS、Android、Linux",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "streaming": [
+    "YouTube",
+    "Netflix",
+    "Disney+",
+    "Hulu",
+    "HBO",
+    "TikTok"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Gemini"
+  ],
+  "coupon": {
+    "code": "AMM",
+    "rate": null,
+    "discountText": null,
+    "appliesTo": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": "工单、Telegram",
+  "supportHours": "7×24 小时运维支持",
+  "refund": "特殊商品不支持退款",
+  "trial": "无免费试用",
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios",
+    "linux"
+  ],
+  "subscription": {
+    "status": "unknown",
+    "discouraged": true,
+    "note": "资料写明订阅链接不推荐使用，官方不推荐导入 Clash、小火箭等。",
+    "howTo": "以官方客户端账号登录为准。"
+  },
+  "clients": {
+    "clash": "unknown",
+    "clash-verge": "unknown",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "unknown",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "提供美国原生家宽 IP 定制",
+    "支持 Linux",
+    "资料列明支付宝、微信、USDT"
+  ],
+  "limits": [
+    "周期套餐仅列月付",
+    "优惠码折扣比例未注明",
+    "特殊商品不支持退款",
+    "暂无实测记录"
+  ],
+  "audience": [
+    "需要固定家宽 IP 定制的人",
+    "按月购买的用户"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+interface Props { h1: string; title: string; description: string; noindex?: boolean }
+const { h1, title, description, noindex = false } = Astro.props;
+---
+<Base title={title} description={description} noindex={noindex} crumbs={[{ name: h1 }]}>
+  <div class="wrap section"><div class="prose" data-pagefind-body={noindex ? undefined : true}><h1>{h1}</h1><slot /></div></div>
+</Base>

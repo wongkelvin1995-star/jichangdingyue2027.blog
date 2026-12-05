@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Status from '../../components/subscription/Status.astro';
+import { PROTOCOLS, type ProtocolPage } from '../../data/protocols';
+import { brands, verifiedAt } from '../../lib/data';
+
+export function getStaticPaths() {
+  return PROTOCOLS.map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
+}
+interface Props { page: ProtocolPage }
+const { page: p } = Astro.props;
+const list = brands.filter((b) => b.protocols.includes(p.match));
+---
+<Base title={p.title} description={p.description} crumbs={[{ name: '网络协议', href: '/protocols/' }, { name: p.name }]}>
+  <PageHero kicker="协议知识" title={p.h1} intro={p.intro} />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">协议</p>
+    <div class="prose">
+      {p.sections.map((s) => <><h2>{s.h}</h2><p>{s.p}</p></>)}
+      <h2>客户端要求</h2><p>{p.clientNote} 可用<a href="/tools/protocols/">协议兼容性查询</a>进一步核对。</p>
+      <p>参考：<a href={p.source.url} target="_blank" rel="noopener noreferrer">{p.source.title}</a></p>
+    </div>
+    <h2 class="mb-4 mt-10">资料列出 {p.name} 的机场订阅品牌</h2>
+    {list.length ? <div class="bento">{list.map((b) => <article class="card c4"><h3><a href={`/subscriptions/${b.slug}/`}>{b.name}</a></h3><div><Status brand={b} /></div><p class="sub">协议：{b.protocols.join('、')}</p></article>)}</div> : <p class="note">截至 {verifiedAt}，本次收录资料中没有品牌列出 {p.name}。</p>}
+  </div>
+</Base>

@@ -1,0 +1,258 @@
+{
+  "id": "AS27-10",
+  "slug": "wuyou",
+  "order": 10,
+  "name": "无忧连接",
+  "shortName": "无忧连接",
+  "nameEn": "",
+  "aliases": [
+    "无忧"
+  ],
+  "officialSite": null,
+  "summary": "IPLC 专线、全线 1x 倍率，协议含 VLESS、Trojan、Hysteria2，50 个节点。周期套餐月付 ¥19 起，主打跨境电商与 TikTok 场景。",
+  "promoUrl": "https://wep01.worryfreeaff.com/#/?code=PQKobbDW",
+  "founded": "2026 年",
+  "positioning": "低门槛入门机场，月付 ¥19 起，年付 MINI ¥79，主打跨境电商与 TikTok",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+  "regionCounts": "香港 15、台湾 5、日本 10、新加坡 10、美国 10（2026-07-18 测速图）",
+  "lineType": "IPLC 专线",
+  "protocols": [
+    "VLESS",
+    "Trojan",
+    "Hysteria2"
+  ],
+  "multiplier": "全线 1x 倍率",
+  "plans": [
+    {
+      "name": "舒心链接",
+      "group": "cycle",
+      "trafficGB": 100,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 19,
+        "quarterly": 51,
+        "annual": 182
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": null
+    },
+    {
+      "name": "省心链接",
+      "group": "cycle",
+      "trafficGB": 200,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 33,
+        "quarterly": 89,
+        "annual": 316
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": null
+    },
+    {
+      "name": "随心链接",
+      "group": "cycle",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 77,
+        "quarterly": 207,
+        "annual": 739
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": null
+    },
+    {
+      "name": "忘忧链接",
+      "group": "cycle",
+      "trafficGB": 1000,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 117,
+        "quarterly": 315,
+        "annual": 1123
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": null
+    },
+    {
+      "name": "MINI 链接",
+      "group": "annualPack",
+      "trafficGB": 40,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 79
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": false
+    },
+    {
+      "name": "100G 永久不限时",
+      "group": "traffic",
+      "trafficGB": 100,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 108
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": null
+    },
+    {
+      "name": "300G 永久不限时",
+      "group": "traffic",
+      "trafficGB": 300,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 298
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": null
+    }
+  ],
+  "longTermRules": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows、macOS、iOS、Android",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "YouTube",
+    "TikTok"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Gemini"
+  ],
+  "coupon": {
+    "code": "wuyou666",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": null,
+    "excludes": "MINI 链接",
+    "limit": null
+  },
+  "support": "在线客服",
+  "supportHours": "7×24 小时在线，夜间由 AI 客服值守",
+  "refund": "依实际订单条件处理，以客服答复为准",
+  "trial": null,
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [
+    {
+      "type": "vendor-speed",
+      "title": "品牌方提供测速",
+      "when": "2026-07-18 21:40",
+      "date": "2026-07-18",
+      "regions": [
+        {
+          "region": "香港",
+          "nodes": 15,
+          "speedMBs": 540,
+          "speedMbps": 4320,
+          "tlsMs": 105
+        },
+        {
+          "region": "台湾",
+          "nodes": 5,
+          "speedMBs": 80,
+          "speedMbps": 642,
+          "tlsMs": 181
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "speedMBs": 94,
+          "speedMbps": 748,
+          "tlsMs": 139
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "speedMBs": 192,
+          "speedMbps": 1540,
+          "tlsMs": 128
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "speedMBs": 13,
+          "speedMbps": 104,
+          "tlsMs": 245
+        }
+      ],
+      "details": [
+        "测试工具：MiaoKo 测速机器人（32 线程），VLESS 协议",
+        "测试线路：珠海联通 9 Gbps 测试线路",
+        "测试节点：共 50 个",
+        "异常节点：新加坡 SIN - 02 节点平均速度只有 17.59 KB/s",
+        "说明：1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "official-only",
+    "discouraged": false,
+    "note": "2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响。",
+    "howTo": "官网下载官方客户端并登录账号。"
+  },
+  "clients": {
+    "clash": "no",
+    "clash-verge": "no",
+    "mihomo": "no",
+    "v2rayn": "no",
+    "v2rayng": "no",
+    "shadowrocket": "no",
+    "sing-box": "no",
+    "flclash": "no",
+    "hiddify": "no",
+    "surge": "no",
+    "quantumult-x": "no",
+    "stash": "no",
+    "loon": "no"
+  },
+  "pros": [
+    "入门价格低",
+    "协议种类较多",
+    "有品牌方流媒体解锁检测记录"
+  ],
+  "limits": [
+    "新订单不提供订阅",
+    "没有半年付",
+    "测速为 2026 年 7 月品牌方提供",
+    "香港 HKG-01 节点 YouTube 曾被识别为中国大陆地区"
+  ],
+  "audience": [
+    "预算有限、想先试一个月的人",
+    "需要备用服务的人"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

@@ -1,0 +1,11 @@
+---
+import Doc from '../components/common/Doc.astro';
+// 站长配置 PUBLIC_CONTACT_EMAIL 后本页才允许索引并进入 Sitemap。
+const email: string | undefined = import.meta.env.PUBLIC_CONTACT_EMAIL;
+---
+<Doc h1="联系与纠错" title="联系与纠错" description="机场订阅2027的纠错与联系方式说明，以及订单、客服和退款问题应当联系的对象。" noindex={!email}>
+  <h2>订单、节点与退款</h2><p>本站不经手订单。账号、连接、订阅领取与退款问题，请通过对应品牌官网联系其官方客服。</p>
+  <h2>内容纠错</h2>
+  {email ? <p>发现价格、政策或数据错误，请发邮件至 <a href={`mailto:${email}`}>{email}</a>，附上页面地址与依据。</p> : <p>本站纠错邮箱尚未开通。开通后将在此公布。</p>}
+  <p>请不要在任何反馈中附带订阅链接、密码或令牌。</p>
+</Doc>

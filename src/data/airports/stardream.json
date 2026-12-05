@@ -1,0 +1,233 @@
+{
+  "id": "AS27-20",
+  "slug": "stardream",
+  "order": 20,
+  "name": "星岛梦",
+  "shortName": "星岛梦",
+  "nameEn": "StarDream",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "2025 年 10 月开始运营，IEPL / IPLC 专线、Shadowsocks 协议，套餐含周期、年付小包、永久不限时与定制多种形态。",
+  "promoUrl": "https://vip05.xdmaffvip.com/#/?code=hwCvKvoe",
+  "founded": "2025 年 10 月",
+  "positioning": "套餐形式丰富的 IEPL / IPLC 专线机场，入门 ¥25 含 150 GB",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+  "regionCounts": "香港 20、台湾 5、日本 10、新加坡 10、美国 10",
+  "lineType": "IEPL / IPLC 专线",
+  "protocols": [
+    "Shadowsocks"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "超量150G",
+      "group": "cycle",
+      "trafficGB": 150,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 25,
+        "quarterly": 75,
+        "semiannual": 135,
+        "annual": 240
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": null
+    },
+    {
+      "name": "进阶300G",
+      "group": "cycle",
+      "trafficGB": 300,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 50,
+        "quarterly": 145,
+        "semiannual": 270,
+        "annual": 480
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": null
+    },
+    {
+      "name": "闪光500G",
+      "group": "cycle",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 70,
+        "quarterly": 195,
+        "semiannual": 385,
+        "annual": 699
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": null
+    },
+    {
+      "name": "旗舰1T版",
+      "group": "cycle",
+      "trafficGB": 1000,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 130,
+        "quarterly": 370,
+        "semiannual": 699,
+        "annual": 1249
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": null
+    },
+    {
+      "name": "贴心小包（全 IPLC 专线）",
+      "group": "annualPack",
+      "trafficGB": 60,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 96
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": false
+    },
+    {
+      "name": "永久不限时 100",
+      "group": "traffic",
+      "trafficGB": 100,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 100
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": null
+    },
+    {
+      "name": "永久不限时 300",
+      "group": "traffic",
+      "trafficGB": 300,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 300
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": null
+    },
+    {
+      "name": "永久不限时 1TB",
+      "group": "traffic",
+      "trafficGB": 1000,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 600
+      },
+      "note": "续费 9 折",
+      "id": "p8",
+      "couponEligible": null
+    },
+    {
+      "name": "定制套餐",
+      "group": "custom",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 680
+      },
+      "note": "细节以客服报价为准",
+      "id": "p9",
+      "couponEligible": null
+    }
+  ],
+  "longTermRules": [
+    "两年付 7 折、三年付 6 折，长期有效"
+  ],
+  "trafficRules": [
+    "每 30 天自动刷新流量",
+    "晚高峰不降速，单节点峰值至 2.5 Gbps（品牌说明）"
+  ],
+  "devices": "不限设备，电脑、手机、路由器可同时在线",
+  "systemsText": "Windows、macOS、iOS、Android",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO Max",
+    "YouTube",
+    "Spotify",
+    "Hulu",
+    "TikTok"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Copilot",
+    "Gemini"
+  ],
+  "coupon": {
+    "code": "nmw888",
+    "rate": 0.9,
+    "discountText": "9 折",
+    "appliesTo": null,
+    "excludes": "贴心小包",
+    "limit": "新用户专享"
+  },
+  "support": "在线客服、工单",
+  "supportHours": "全天在线",
+  "refund": "按订单及套餐条款执行，无固定无理由退款承诺",
+  "trial": null,
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "unknown",
+    "discouraged": true,
+    "note": "资料写明订阅链接不推荐使用，官方不推荐导入 Clash、小火箭等。",
+    "howTo": "以官方客户端账号登录为准。"
+  },
+  "clients": {
+    "clash": "unknown",
+    "clash-verge": "unknown",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "unknown",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "套餐形式丰富",
+    "两年付与三年付有折扣",
+    "有 1000 GB 不限时包"
+  ],
+  "limits": [
+    "暂无实测记录",
+    "无固定无理由退款承诺",
+    "优惠码为新用户专享且不适用于小包"
+  ],
+  "audience": [
+    "学生与多设备家庭",
+    "偶尔使用、偏好不限时包的人"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

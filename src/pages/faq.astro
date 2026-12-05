@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/common/PageHero.astro';
+import Faq from '../components/common/Faq.astro';
+import { FAQ } from '../data/faq';
+const topics = [...new Set(FAQ.map((f) => f.topic))];
+---
+<Base title="机场订阅常见问题FAQ（40问）" description="机场订阅是什么、订阅链接、价格周期、客户端兼容、协议、设备、故障、支付退款与实测数据等 40 个常见问题解答。" crumbs={[{ name: '常见问题' }]}
+  jsonLd={[{ '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <PageHero kicker="FAQ" title="机场订阅常见问题" intro="回答是通用说明；具体支付、退款、设备与订阅权限因品牌而异，请以品牌档案和官方答复为准。" />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">常见问题</p>
+    <nav class="chips mb-6">{topics.map((t) => <a class="chip" href={`#${t}`}>{t}</a>)}</nav>
+    {topics.map((t) => <section class="mb-8" id={t}><h2 class="mb-3">{t}问题</h2><Faq items={FAQ.filter((f) => f.topic === t)} /></section>)}
+  </div>
+</Base>

@@ -1,0 +1,264 @@
+{
+  "id": "AS27-07",
+  "slug": "wavenet",
+  "order": 7,
+  "name": "浪网",
+  "shortName": "浪网",
+  "nameEn": "WaveNet",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "资料标注成立于 2026 年 7 月。企业级 IEPL 专线、VLESS 协议、60+ 节点，四档周期套餐月付 ¥30 起，顶档每月 2000 GB。",
+  "promoUrl": "https://varnexa.wavenetaff.com/#/?code=FYTbyfNp",
+  "founded": "2026 年 7 月",
+  "positioning": "大流量档位的 IEPL 专线机场，月付 ¥30 起，商业档每月 2 TB（官方标注）",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 60+ 个节点",
+  "regionCounts": null,
+  "lineType": "企业级 IEPL 专线 + 三网优化 + 智能负载均衡",
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "入门",
+      "group": "cycle",
+      "trafficGB": 150,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 30,
+        "quarterly": 85.5,
+        "semiannual": 162,
+        "annual": 306
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": null
+    },
+    {
+      "name": "进阶",
+      "group": "cycle",
+      "trafficGB": 400,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 70,
+        "quarterly": 199.5,
+        "semiannual": 378,
+        "annual": 714
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": null
+    },
+    {
+      "name": "高端",
+      "group": "cycle",
+      "trafficGB": 800,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 120,
+        "quarterly": 342,
+        "semiannual": 648,
+        "annual": 1224
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": null
+    },
+    {
+      "name": "商业",
+      "group": "cycle",
+      "trafficGB": 2000,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 200,
+        "quarterly": 570,
+        "semiannual": 1080,
+        "annual": 2040
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": null
+    },
+    {
+      "name": "年付标准（全 IPLC 专线）",
+      "group": "annualPack",
+      "trafficGB": 80,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 119
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": null
+    },
+    {
+      "name": "小流量包",
+      "group": "traffic",
+      "trafficGB": 180,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 239
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": null
+    },
+    {
+      "name": "标准流量包",
+      "group": "traffic",
+      "trafficGB": 450,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 569
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": null
+    },
+    {
+      "name": "精英流量包",
+      "group": "traffic",
+      "trafficGB": 900,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 1099
+      },
+      "note": null,
+      "id": "p8",
+      "couponEligible": null
+    },
+    {
+      "name": "定制线路包",
+      "group": "custom",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 640
+      },
+      "note": "独享专线、独立公网 IP，约 2–3 个工作日交付；约 2–3 个工作日交付）",
+      "id": "p9",
+      "couponEligible": null
+    }
+  ],
+  "longTermRules": [
+    "季付 95 折、半年付 9 折、年付 85 折"
+  ],
+  "trafficRules": [
+    "流量从购买当日起按月重置，未用完的流量不结转到下月",
+    "当月流量用完可以复购，也支持叠加流量包（价格以官网为准）",
+    "是否限速：官方资料未说明"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows 10 及以上、macOS 10.15 及以上、iOS 12.0 及以上、Android 5.0 及以上",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不提供，只能使用官方客户端",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO",
+    "YouTube"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Gemini"
+  ],
+  "coupon": {
+    "code": "lw888",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": null,
+    "excludes": null,
+    "limit": "新用户首单专享"
+  },
+  "support": "Telegram 真人客服",
+  "supportHours": null,
+  "refund": "需联系客服",
+  "trial": "需联系客服",
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [
+    {
+      "type": "slot-latency",
+      "title": "宽带节点实测图",
+      "when": "北京时间 22:00–23:00（中国测试）",
+      "date": null,
+      "regions": [],
+      "details": [
+        "网络时段：深夜前网络高峰期 / 深夜网络负载回落期",
+        "实测数据：待补充（站长原图上传后补上）",
+        "推荐主力时段：21:30–00:30 睡前休闲档",
+        "适合人群：睡前刷剧 / 冲浪族与加班晚归党、高校宿舍夜间娱乐群体、错峰追求高性价比的夜间用户",
+        "使用建议：22–23 点处于晚间用网尾声与深夜回落的过渡期，家庭宽带大屏流量逐步下降，但个人移动端、宿舍及睡前娱乐流量依然密集；适合避开 20 点最拥堵尖峰、在睡前时段使用的实用派买家。"
+      ],
+      "pending": true,
+      "slot": "22:00–23:00",
+      "summary": null
+    },
+    {
+      "type": "owner-test",
+      "title": "站长实测",
+      "when": "2026-11-10 13:31（北京时间）",
+      "date": "2026-11-10",
+      "regions": [],
+      "details": [
+        "测试工具：IPCheck.ing（Cloudflare 测速），测速服务器 HKG 香港",
+        "测试节点：香港节点（出口 香港 中西區，Lshiy LLC，AS32167）",
+        "下载 218.92 Mbps｜上传 3.47 Mbps｜延迟 112.75 ms｜抖动 48.49 ms",
+        "满载延迟：下载 79.4 ms｜上传 77.6 ms",
+        "IPCheck 质量评估：在线视频良好｜在线游戏较差｜视频会议较差",
+        "连通性：IPCheck.ing 测试 23 项服务全部可用，延迟 13–256 ms"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "official-only",
+    "discouraged": false,
+    "note": "只提供官方客户端，暂不支持订阅链接。",
+    "howTo": "官网下载官方客户端并登录账号。"
+  },
+  "clients": {
+    "clash": "no",
+    "clash-verge": "no",
+    "mihomo": "no",
+    "v2rayn": "no",
+    "v2rayng": "no",
+    "shadowrocket": "no",
+    "sing-box": "no",
+    "flclash": "no",
+    "hiddify": "no",
+    "surge": "no",
+    "quantumult-x": "no",
+    "stash": "no",
+    "loon": "no"
+  },
+  "pros": [
+    "四档套餐均有月、季、半年、年付",
+    "大流量档位上限高",
+    "资料列明支付宝、微信、USDT"
+  ],
+  "limits": [
+    "无第三方订阅",
+    "是否限速资料未说明",
+    "22:00–23:00 时段实测图尚未提供"
+  ],
+  "audience": [
+    "大流量用户",
+    "接受官方客户端的团队或多设备用户"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

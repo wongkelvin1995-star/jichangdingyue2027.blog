@@ -1,0 +1,280 @@
+{
+  "id": "AS27-04",
+  "slug": "flycat",
+  "order": 4,
+  "name": "飞猫云",
+  "shortName": "飞猫云",
+  "nameEn": "FlyCat Cloud",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "全 IPLC 专线机场，资料称节点除港台日新美外还覆盖韩国、东南亚、欧洲与南美，共 63 个，协议为 Shadowsocks 与 VLESS。",
+  "promoUrl": "https://flycat1.flycatvipaff.cc/#/?code=N50J15HY",
+  "founded": null,
+  "positioning": "多地区覆盖的 IPLC 专线机场，入门 ¥25/月含 150 GB，另有 ¥84 学生年付版",
+  "regionsText": "香港、台湾、日本、新加坡、美国、韩国、马来西亚、越南、菲律宾、泰国、印度、英国、法国、德国、阿根廷等，共 63 个节点",
+  "regionCounts": "香港 20、台湾 10、日本 10、新加坡 10、美国 10、韩国 3",
+  "lineType": "全 IPLC 专线",
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率，高峰不降速",
+  "plans": [
+    {
+      "name": "星耀版",
+      "group": "cycle",
+      "trafficGB": 150,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 25,
+        "quarterly": 67,
+        "semiannual": 127,
+        "annual": 240
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": true
+    },
+    {
+      "name": "星环版",
+      "group": "cycle",
+      "trafficGB": 300,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 45,
+        "quarterly": 121,
+        "semiannual": 229,
+        "annual": 432
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": true
+    },
+    {
+      "name": "银河版",
+      "group": "cycle",
+      "trafficGB": 600,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 85,
+        "quarterly": 229,
+        "semiannual": 433,
+        "annual": 816
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": true
+    },
+    {
+      "name": "宇宙版",
+      "group": "cycle",
+      "trafficGB": 1000,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 150,
+        "quarterly": 400,
+        "semiannual": 750,
+        "annual": 1360
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": true
+    },
+    {
+      "name": "学生版",
+      "group": "annualPack",
+      "trafficGB": 50,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 84
+      },
+      "note": "每月自动刷新",
+      "id": "p5",
+      "couponEligible": false
+    },
+    {
+      "name": "不限时套餐",
+      "group": "traffic",
+      "trafficGB": 1000,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 680
+      },
+      "note": "用完可付费重置，¥612",
+      "id": "p6",
+      "couponEligible": false
+    },
+    {
+      "name": "定制套餐",
+      "group": "custom",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 550
+      },
+      "note": "独享原生 IP、可选地区、独立带宽，细节以客服报价为准；细节以客服报价为准）",
+      "id": "p7",
+      "couponEligible": false
+    }
+  ],
+  "longTermRules": [
+    "年付 8 折、两年付 7 折、三年付 6 折，长期有效"
+  ],
+  "trafficRules": [
+    "季付及以上从购买日起每 30 天刷新流量，未用完的流量不结转",
+    "高峰不降速，单节点最高 2.5Gbps"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": null,
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "支持导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "TikTok"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude"
+  ],
+  "coupon": {
+    "code": "flycat888",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": "季付及以上周期套餐",
+    "excludes": "月付",
+    "limit": "新用户专享"
+  },
+  "support": null,
+  "supportHours": null,
+  "refund": null,
+  "trial": null,
+  "payment": null,
+  "benchmarks": [
+    {
+      "type": "slot-latency",
+      "title": "宽带节点实测图",
+      "when": "2026-11-30 至 2026-12-02 之间，北京时间 11:00–12:00（中国测试）",
+      "date": "2026-11-30",
+      "regions": [
+        {
+          "region": "日本",
+          "nodes": 5,
+          "responded": 4,
+          "avgMs": 44,
+          "minMs": 43,
+          "maxMs": 46
+        },
+        {
+          "region": "台湾",
+          "nodes": 3,
+          "responded": 3,
+          "avgMs": 57.3,
+          "minMs": 57,
+          "maxMs": 58
+        },
+        {
+          "region": "香港",
+          "nodes": 1,
+          "responded": 1,
+          "avgMs": 70,
+          "minMs": 70,
+          "maxMs": 70
+        },
+        {
+          "region": "新加坡",
+          "nodes": 5,
+          "responded": 5,
+          "avgMs": 79.6,
+          "minMs": 77,
+          "maxMs": 81
+        },
+        {
+          "region": "美国",
+          "nodes": 5,
+          "responded": 5,
+          "avgMs": 99.8,
+          "minMs": 98,
+          "maxMs": 102
+        }
+      ],
+      "details": [
+        "网络时段：午前网络活跃期 / 午间网络高峰期",
+        "数据来源：站长提供（原套餐节点测试整理）",
+        "协议：VLESS",
+        "节点：本次测试套餐列表共 19 个，响应 18 个，超时 1 个（日本高级-IEPL03），响应率 94.7%｜平均延迟 73.1 ms｜最低 43 ms｜最高 102 ms",
+        "节点说明：节点名称带 IEPL 字样，不代表独立核验过的线路类型；台湾、香港、新加坡、美国 4 个地区在午间高峰 100% 响应",
+        "推荐主力时段：10:00–14:00 午前办公与午休高峰档，以及日间轻中度使用",
+        "适合人群：午休追剧 / 刷视频党、校园学生党、轻量精简节点偏好者、白天 AI 对话 / 查资料用户",
+        "使用建议：适合习惯在午饭及午休时段看 YouTube、刷海外短视频或社交媒体的上班族与学生，不喜欢几十个节点繁琐列表的轻量入门买家，白天用 ChatGPT / Claude 辅助工作的文员，或作为高性价比的备用第二机场。",
+        "说明：数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+      ],
+      "pending": false,
+      "slot": "11:00–12:00",
+      "summary": {
+        "avgMs": 73.1,
+        "minMs": 43,
+        "maxMs": 102,
+        "nodes": 19,
+        "responded": 18
+      }
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国",
+    "韩国",
+    "马来西亚",
+    "越南",
+    "菲律宾",
+    "泰国",
+    "印度",
+    "英国",
+    "法国",
+    "德国",
+    "阿根廷"
+  ],
+  "os": [],
+  "subscription": {
+    "status": "supported",
+    "discouraged": true,
+    "note": "资料写明支持导入 Clash、小火箭等第三方客户端，同时注明不推荐使用订阅链接，以免外泄后节点拥挤。",
+    "howTo": "以官网用户中心的说明为准；订阅链接请勿分享。"
+  },
+  "clients": {
+    "clash": "yes",
+    "clash-verge": "unknown",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "yes",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "节点地区覆盖较广",
+    "资料列明可导入 Clash、小火箭",
+    "有 50 GB/月 的学生年付版"
+  ],
+  "limits": [
+    "支持系统、付款方式与退款政策资料未写明",
+    "优惠码为新用户专享且不适用于月付",
+    "午间实测套餐列表仅 19 个节点，与 63 个总节点数口径不同"
+  ],
+  "audience": [
+    "需要第三方客户端且能保管好链接的人",
+    "需要港台日新美以外地区的人",
+    "预算有限的学生"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

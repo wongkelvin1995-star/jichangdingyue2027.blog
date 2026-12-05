@@ -1,0 +1,321 @@
+{
+  "id": "AS27-08",
+  "slug": "invisible",
+  "order": 8,
+  "name": "隐形人",
+  "shortName": "隐形人",
+  "nameEn": "Invisible Network",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "全节点 IEPL 专线配 BGP 优化，VLESS（配合 TLS / REALITY），5 个地区 60 个节点。周期套餐月付 ¥24 起，顶档每月 1600 GB。",
+  "promoUrl": "https://varnexa.invisibleaff.com/#/?code=ZpUDThgK",
+  "founded": "2026 年",
+  "positioning": "大流量、多套餐的 IEPL 专线机场，入门月付 ¥24 含 144 GB，顶档每月 1600 GB",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+  "regionCounts": "香港 20、台湾 10、日本 10、新加坡 10、美国 10（2026-11-10 站长客户端截图）",
+  "lineType": "全节点 IEPL 专线 + BGP 智能优化",
+  "protocols": [
+    "VLESS",
+    "REALITY"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "白银纪元",
+      "group": "cycle",
+      "trafficGB": 144,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 24,
+        "quarterly": 68.4,
+        "semiannual": 129.6,
+        "annual": 244.8
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": null
+    },
+    {
+      "name": "黄金序列",
+      "group": "cycle",
+      "trafficGB": 360,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 48,
+        "quarterly": 136.8,
+        "semiannual": 259.2,
+        "annual": 489.6
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": null
+    },
+    {
+      "name": "铂金至臻",
+      "group": "cycle",
+      "trafficGB": 750,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 105,
+        "quarterly": 299.25,
+        "semiannual": 567,
+        "annual": 1071
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": null
+    },
+    {
+      "name": "钻石穹顶",
+      "group": "cycle",
+      "trafficGB": 1600,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 185,
+        "quarterly": 527.25,
+        "semiannual": 999,
+        "annual": 1887
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": null
+    },
+    {
+      "name": "星耀风暴",
+      "group": "annualPack",
+      "trafficGB": 80,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 109
+      },
+      "note": "每 30 天刷新",
+      "id": "p5",
+      "couponEligible": null
+    },
+    {
+      "name": "小流量包",
+      "group": "traffic",
+      "trafficGB": 160,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 229
+      },
+      "note": "限 1 台设备",
+      "id": "p6",
+      "couponEligible": null
+    },
+    {
+      "name": "标准流量包",
+      "group": "traffic",
+      "trafficGB": 420,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 549
+      },
+      "note": "限 2 台设备",
+      "id": "p7",
+      "couponEligible": null
+    },
+    {
+      "name": "精英流量包",
+      "group": "traffic",
+      "trafficGB": 1000,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 1199
+      },
+      "note": "限 3 台设备",
+      "id": "p8",
+      "couponEligible": null
+    },
+    {
+      "name": "王者定制版（独享带宽）",
+      "group": "custom",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 680
+      },
+      "note": null,
+      "id": "p9",
+      "couponEligible": null
+    }
+  ],
+  "longTermRules": [
+    "季付 95 折、半年付 9 折、年付 85 折"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "devices": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+  "systemsText": "Windows、macOS、Linux、iOS、Android",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "Prime Video",
+    "BBC",
+    "Abema",
+    "TVer"
+  ],
+  "ai": [
+    "ChatGPT",
+    "GitHub Copilot",
+    "Hugging Face"
+  ],
+  "coupon": {
+    "code": "yxr888",
+    "rate": null,
+    "discountText": null,
+    "appliesTo": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": "24 小时客服专线",
+  "supportHours": null,
+  "refund": "支持不满意退款，适用范围以条款为准",
+  "trial": "无免费试用",
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [
+    {
+      "type": "slot-latency",
+      "title": "宽带节点实测图",
+      "when": "2026-11-30 至 2026-12-02 之间，北京时间 07:00–08:00（中国测试）",
+      "date": "2026-11-30",
+      "regions": [
+        {
+          "region": "日本",
+          "nodes": 10,
+          "responded": 8,
+          "avgMs": 54.1,
+          "minMs": 53,
+          "maxMs": 55
+        },
+        {
+          "region": "香港",
+          "nodes": 20,
+          "responded": 20,
+          "avgMs": 66,
+          "minMs": 65,
+          "maxMs": 68
+        },
+        {
+          "region": "台湾",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 70.1,
+          "minMs": 67,
+          "maxMs": 78
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "responded": 9,
+          "avgMs": 73.4,
+          "minMs": 72,
+          "maxMs": 75
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 110.6,
+          "minMs": 109,
+          "maxMs": 114
+        }
+      ],
+      "details": [
+        "网络时段：早间网络上升期 / 早间通勤高峰期",
+        "数据来源：站长提供（原套餐节点测试整理）",
+        "协议：VLESS",
+        "节点：60 个，响应 57 个，超时 3 个（日本04、日本05、新加坡08），响应率 95.0%｜平均延迟 74.0 ms｜最低 53 ms｜最高 114 ms",
+        "辅助策略（不计入统计）：自动选择 71 ms｜故障转移 71 ms｜DIRECT 7 ms",
+        "节点说明：节点名称带 IEPL 字样，不代表独立核验过的线路类型",
+        "推荐主力时段：06:30–10:30 早间通勤与晨间办公档，以及日间平稳期",
+        "适合人群：早起通勤资讯族、跨国早班外贸办公、晨间外刊 / 播客听众、偏好港日均衡稳定的用户",
+        "使用建议：适合每天清晨在地铁或通勤路上浏览 X、Reddit、外媒早报与 YouTube 音频播客的上班族，早上第一时间查收海外客户邮件、开早会的外贸 / 跨境商务人士，以及看重香港大容量节点池稳定性的日常用户。",
+        "说明：数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+      ],
+      "pending": false,
+      "slot": "07:00–08:00",
+      "summary": {
+        "avgMs": 74,
+        "minMs": 53,
+        "maxMs": 114,
+        "nodes": 60,
+        "responded": 57
+      }
+    },
+    {
+      "type": "owner-test",
+      "title": "站长实测",
+      "when": "2026-11-10 11:43（北京时间）",
+      "date": "2026-11-10",
+      "regions": [],
+      "details": [
+        "测试工具：IPCheck.ing（Cloudflare 测速），测速服务器 HKG 香港",
+        "测试节点：香港03（出口 香港 中西區，Lshiy LLC，AS32167）",
+        "下载 516.73 Mbps｜上传 336.76 Mbps｜延迟 138.45 ms｜抖动 4.19 ms",
+        "满载延迟：下载 154.9 ms｜上传 141.6 ms",
+        "IPCheck 质量评估：在线视频一般｜在线游戏差｜视频会议较差",
+        "YouTube：720p 播放，连接速度 7,128 Kbps，丢帧 1/940，缓冲 52.51 秒（11:43:31）",
+        "连通性：IPCheck.ing 测试 23 项服务全部可用，延迟 10–195 ms"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios",
+    "linux"
+  ],
+  "subscription": {
+    "status": "unknown",
+    "discouraged": true,
+    "note": "资料写明订阅链接不推荐使用，官方不推荐导入 Clash、小火箭等，未说明能否领取。",
+    "howTo": "以官方客户端账号登录为准。"
+  },
+  "clients": {
+    "clash": "unknown",
+    "clash-verge": "unknown",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "unknown",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "资料明确列出 REALITY",
+    "提供 Linux 客户端支持",
+    "有早间延迟记录与站长实测"
+  ],
+  "limits": [
+    "一次性流量包限 1–3 台设备",
+    "优惠码折扣比例未注明",
+    "早间实测有 3 个节点超时"
+  ],
+  "audience": [
+    "流量用得多的人",
+    "接受官方客户端、需要多个出口地区的人"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

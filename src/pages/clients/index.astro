@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Head from '../../components/common/Head.astro';
+import Matrix from '../../components/compatibility/Matrix.astro';
+import Faq from '../../components/common/Faq.astro';
+import { CLIENTS, CLIENT_PAGES } from '../../data/clients';
+import { brands, officialOnly } from '../../lib/data';
+import { faqBy } from '../../data/faq';
+---
+<Base title="机场订阅客户端中心与兼容性矩阵" description="Clash、Mihomo、v2rayN、Shadowrocket、sing-box 等订阅客户端的官方渠道、维护状态与机场订阅兼容性矩阵。" crumbs={[{ name: '订阅客户端' }]}>
+  <PageHero kicker="客户端生态" title="订阅客户端中心" intro="先看客户端的平台和格式，再看品牌是否允许使用。官方客户端支持不等于第三方订阅支持。" />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">客户端</p>
+    <nav class="chips mb-6">{CLIENT_PAGES.map((p) => <a class="chip" href={`/clients/${p.slug}/`}>{p.h1.split('：')[0]}</a>)}</nav>
+    <div class="bento">{CLIENTS.map((c) => <article class="card c4"><h2 class="!text-lg">{c.name}</h2><p class="sub">{c.platforms}</p><p>订阅格式：{c.format}</p><p>协议：{c.protocols}</p><p>维护状态：{c.status}</p><div class="foot"><a href={c.official} target="_blank" rel="noopener noreferrer">{c.officialLabel} ↗</a></div></article>)}</div>
+    <div class="mt-12"><Head title="品牌与客户端兼容性矩阵" sub={`另有 ${officialOnly.length} 家仅官方客户端`} href="/tools/compatibility/" more="按客户端查询" /><Matrix list={brands} /></div>
+    <h2 class="mb-4 mt-10">客户端常见问题</h2><Faq items={faqBy('客户端').slice(0, 3)} />
+  </div>
+</Base>

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+.indexnow-state.json
+
+# local only: internal materials and tool settings
+imports/
+docs/DATA-VALIDATION-REPORT.md
+docs/PROJECT-REPORT.md
+docs/BENCHMARK-IMPORT-GUIDE.md
+.claude/

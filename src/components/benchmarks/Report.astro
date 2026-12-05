@@ -1,0 +1,44 @@
+---
+import type { Benchmark } from '../../types';
+interface Props { report: Benchmark; level?: 2 | 3 }
+const { report, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const speed = report.type === 'vendor-speed';
+const SOURCE = { 'slot-latency': '站长提供', 'vendor-speed': '品牌方提供', 'vendor-connectivity': '品牌方提供', 'owner-test': '站长实测' } as const;
+const max = Math.max(1, ...report.regions.map((r) => (speed ? r.speedMbps ?? 0 : r.avgMs ?? 0)));
+---
+<section class="card">
+  <div class="flex flex-wrap items-center gap-2"><span class="badge t-ok">{SOURCE[report.type]}</span><span class="badge t-off">历史记录，非实时状态</span></div>
+  <H>【{report.title}】{report.when}</H>
+  {report.regions.length > 0 && (
+    <div class="table-wrap">
+      <table class="rtable">
+        <thead>{speed
+          ? <tr><th>地区</th><th>节点数</th><th>平均速度中位数</th><th>TLS 延迟中位数</th><th>速度对比</th></tr>
+          : <tr><th>地区</th><th>节点 / 响应</th><th>平均延迟</th><th>范围</th><th>延迟对比</th></tr>}</thead>
+        <tbody>
+          {report.regions.map((r) => (
+            <tr>
+              <th scope="row">{r.region}</th>
+              {speed ? (
+                <>
+                  <td data-label="节点数">{r.nodes}</td>
+                  <td data-label="速度中位数">{r.speedMBs} MB/s（约 {r.speedMbps} Mbps）</td>
+                  <td data-label="TLS 延迟">{r.tlsMs} ms</td>
+                </>
+              ) : (
+                <>
+                  <td data-label="节点 / 响应">{r.nodes} / {r.responded}</td>
+                  <td data-label="平均延迟">{r.avgMs == null ? '超时' : `${r.avgMs} ms`}</td>
+                  <td data-label="范围">{r.avgMs == null ? '—' : r.minMs === r.maxMs ? `${r.minMs} ms` : `${r.minMs}–${r.maxMs} ms`}</td>
+                </>
+              )}
+              <td data-label="对比"><div class="bar" style="width:140px" aria-hidden="true"><span style={`width:${Math.round(((speed ? r.speedMbps ?? 0 : r.avgMs ?? 0) / max) * 100)}%`}></span></div></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+  {report.details.length > 0 && <ul class="list-disc space-y-1 pl-5 text-[15px] text-slate-700">{report.details.map((d) => <li>{d}</li>)}</ul>}
+</section>

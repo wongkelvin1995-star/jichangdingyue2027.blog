@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Head from '../../components/common/Head.astro';
+import SlotCompare from '../../components/benchmarks/SlotCompare.astro';
+import { reportBrands, speedReports, slotImage, hasData } from '../../lib/data';
+import nodes from '../../data/benchmarks/lingdong-nodes.json';
+const lowest = Object.entries(nodes.regions).flatMap(([r, v]) => v.map((ms, i) => ({ name: `${r}${i + 1}`, ms }))).sort((a, b) => a.ms - b.ms).slice(0, 12);
+---
+<Base title="机场订阅实测：节点延迟与测速记录" description="机场订阅节点延迟、下载速度与连通性记录档案，标注来源、日期和时段，包含分时段对比与测试图，不做跨时段排名。" crumbs={[{ name: '订阅实测' }]}>
+  <PageHero kicker="网络实测档案" title="机场订阅实测记录" intro="全部为历史记录：来自站长提供的测试、站长实测与品牌方提供的测速。本站未独立复测，不代表实时状态。" />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">实测报告</p>
+    <Head title="分时段节点延迟对照" sub="客户端节点延迟，单位 ms" id="latency" />
+    <SlotCompare />
+    <div class="mt-12"><Head title="单次记录内节点延迟排行：灵动云 2026-11-29 20:00–21:00" sub="仅在同一张截图内排序（60 节点中最低的 12 个）" />
+      <ol class="grid gap-2 sm:grid-cols-3 lg:grid-cols-4">{lowest.map((n, i) => <li class="flex justify-between rounded-lg border border-line px-3 py-2"><span>{i + 1}. {n.name}</span><strong>{n.ms} ms</strong></li>)}</ol></div>
+    <div class="mt-12"><Head title="品牌方提供的 MiaoKo 测速（香港节点速度中位数）" sub="测试日期不同；测试线路为品牌方使用的大带宽线路，不代表家庭宽带速度" id="speed" />
+      <div class="table-wrap"><table class="rtable"><thead><tr><th>品牌</th><th>测试时间</th><th>香港速度中位数</th><th>TLS 延迟中位数</th></tr></thead>
+        <tbody>{speedReports.map(({ brand, report }) => { const hk = report.regions.find((r) => r.region === '香港'); return <tr><th scope="row"><a href={`/reports/${brand.slug}/`}>{brand.name}</a></th><td data-label="测试时间">{report.when}</td><td data-label="速度中位数">{hk ? `${hk.speedMBs} MB/s` : '—'}</td><td data-label="TLS 延迟">{hk ? `${hk.tlsMs} ms` : '—'}</td></tr>; })}</tbody></table></div></div>
+    <div class="mt-12"><Head title="品牌独立实测报告" />
+      <div class="bento">{reportBrands.map((b) => { const img = slotImage(b.slug); return <article class="card c3">{img && <a href={`/reports/${b.slug}/`}><img src={img.small} alt={`${b.name}节点延迟测试图缩略图`} width="640" height="860" loading="lazy" class="h-48 w-full rounded-lg object-cover object-top" /></a>}<h3><a href={`/reports/${b.slug}/`}>{b.name}实测报告</a></h3><p class="sub">{b.benchmarks.filter(hasData).length} 条记录</p></article>; })}</div></div>
+    <p class="mt-8">阅读方法：<a href="/articles/how-to-read-benchmarks/">如何阅读机场订阅网络实测报告</a></p>
+  </div>
+</Base>

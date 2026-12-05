@@ -1,0 +1,18 @@
+---
+import Profile from '../../components/subscription/Profile.astro';
+import CategoryView from '../../components/subscription/CategoryView.astro';
+import { brands } from '../../lib/data';
+import { CATEGORIES } from '../../lib/categories';
+
+export function getStaticPaths() {
+  return [
+    ...brands.map((b) => ({ params: { slug: b.slug }, props: { brandSlug: b.slug, categorySlug: '' } })),
+    ...CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { brandSlug: '', categorySlug: c.slug } })),
+  ];
+}
+const { brandSlug, categorySlug } = Astro.props;
+const brand = brands.find((b) => b.slug === brandSlug);
+const category = CATEGORIES.find((c) => c.slug === categorySlug);
+---
+{brand && <Profile brand={brand} />}
+{category && <CategoryView category={category} />}

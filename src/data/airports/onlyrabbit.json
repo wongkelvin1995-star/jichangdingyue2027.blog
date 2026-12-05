@@ -1,0 +1,323 @@
+{
+  "id": "AS27-17",
+  "slug": "onlyrabbit",
+  "order": 17,
+  "name": "唯兔云",
+  "shortName": "唯兔云",
+  "nameEn": "OnlyRabbit",
+  "aliases": [
+    "V2云"
+  ],
+  "officialSite": null,
+  "summary": "资料标注成立于 2025 年。全 IPLC 专线（年付加强专线为 IEPL），VLESS 与 Shadowsocks，7 个地区 65 个节点，统一使用官方客户端。",
+  "promoUrl": "https://fast.v2yunvipaff.com/#/?code=5K47xDoS",
+  "founded": "2025 年",
+  "positioning": "低价入门、多地区节点的专线机场，月付 ¥19.9 起含 150 GB",
+  "regionsText": "香港、台湾、日本、新加坡、美国、马来西亚、欧洲，共 7 个地区，65 个节点",
+  "regionCounts": "香港 20、台湾 10、日本 10、新加坡 10、美国 10、马来西亚 2、欧洲 3（欧洲为英国、德国、法国各 1 个）",
+  "lineType": "全 IPLC 专线；年付加强专线为 IEPL；另有备用直连节点",
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "普通版",
+      "group": "cycle",
+      "trafficGB": 150,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 19.9,
+        "quarterly": 53.9,
+        "semiannual": 101.9,
+        "annual": 191.9
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": true
+    },
+    {
+      "name": "进阶版",
+      "group": "cycle",
+      "trafficGB": 200,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 29.9,
+        "quarterly": 80.9,
+        "semiannual": 152.9,
+        "annual": 286.9
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": true
+    },
+    {
+      "name": "专业版",
+      "group": "cycle",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 59.9,
+        "quarterly": 161.9,
+        "semiannual": 305.9,
+        "annual": 547.9
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": true
+    },
+    {
+      "name": "至尊版",
+      "group": "cycle",
+      "trafficGB": 1000,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 119.9,
+        "quarterly": 323.9,
+        "semiannual": 611.9,
+        "annual": 1150.9
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": true
+    },
+    {
+      "name": "节假日限时",
+      "group": "cycle",
+      "trafficGB": 100,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 14.9,
+        "quarterly": 40.9,
+        "semiannual": 75.9,
+        "annual": 149.9
+      },
+      "note": "限时开放",
+      "id": "p5",
+      "couponEligible": false
+    },
+    {
+      "name": "年付版限量款（全 IPLC 专线）",
+      "group": "annualPack",
+      "trafficGB": 45,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 79.9
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": false
+    },
+    {
+      "name": "年付加强专线（IEPL）",
+      "group": "annualPack",
+      "trafficGB": 75,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 120
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": false
+    },
+    {
+      "name": "永久不限时",
+      "group": "traffic",
+      "trafficGB": 100,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 100
+      },
+      "note": null,
+      "id": "p8",
+      "couponEligible": false
+    },
+    {
+      "name": "永久不限时",
+      "group": "traffic",
+      "trafficGB": 200,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 160
+      },
+      "note": null,
+      "id": "p9",
+      "couponEligible": false
+    },
+    {
+      "name": "永久不限时",
+      "group": "traffic",
+      "trafficGB": 500,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 340
+      },
+      "note": "续费重置 9 折",
+      "id": "p10",
+      "couponEligible": false
+    }
+  ],
+  "longTermRules": [
+    "年付 8 折、两年付 7 折、三年付 6 折，节日活动可再打折"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows、macOS、iOS、Android",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不再提供，统一使用官方客户端",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Hulu",
+    "HBO",
+    "Disney+",
+    "HUGO"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Gemini"
+  ],
+  "coupon": {
+    "code": "rabbit",
+    "rate": 0.9,
+    "discountText": "9 折",
+    "appliesTo": "普通版、进阶版、专业版、至尊版",
+    "excludes": "年付版限量款、年付加强专线",
+    "limit": "新用户专享"
+  },
+  "support": "在线客服",
+  "supportHours": "全天在线",
+  "refund": "依实际订单处理，不公布固定比例和期限",
+  "trial": null,
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [
+    {
+      "type": "vendor-speed",
+      "title": "品牌方提供测速",
+      "when": "2026-05-02 18:21",
+      "date": "2026-05-02",
+      "regions": [
+        {
+          "region": "香港",
+          "nodes": 20,
+          "speedMBs": 271,
+          "speedMbps": 2170,
+          "tlsMs": 132
+        },
+        {
+          "region": "台湾",
+          "nodes": 5,
+          "speedMBs": 98,
+          "speedMbps": 781,
+          "tlsMs": 134
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "speedMBs": 377,
+          "speedMbps": 3018,
+          "tlsMs": 84
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "speedMBs": 270,
+          "speedMbps": 2157,
+          "tlsMs": 148
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "speedMBs": 30,
+          "speedMbps": 239,
+          "tlsMs": 180
+        },
+        {
+          "region": "马来西亚",
+          "nodes": 2,
+          "speedMBs": 11,
+          "speedMbps": 92,
+          "tlsMs": 198
+        },
+        {
+          "region": "欧洲",
+          "nodes": 5,
+          "speedMBs": 31,
+          "speedMbps": 244,
+          "tlsMs": 212
+        },
+        {
+          "region": "巴西",
+          "nodes": 1,
+          "speedMBs": 30,
+          "speedMbps": 242,
+          "tlsMs": 379
+        }
+      ],
+      "details": [
+        "测试工具：MiaoKo 测速机器人（32 线程），VLESS 协议",
+        "测试线路：珠海联通 9 Gbps 测试线路",
+        "测试节点：共 63 个",
+        "异常节点：马来 02 节点速度为 0，日本 04 节点没有延迟读数、速度为 0",
+        "说明：1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国",
+    "马来西亚",
+    "欧洲"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "official-only",
+    "discouraged": false,
+    "note": "订阅链接不再提供，统一使用官方客户端。",
+    "howTo": "官网下载官方客户端并登录账号。"
+  },
+  "clients": {
+    "clash": "no",
+    "clash-verge": "no",
+    "mihomo": "no",
+    "v2rayn": "no",
+    "v2rayng": "no",
+    "shadowrocket": "no",
+    "sing-box": "no",
+    "flclash": "no",
+    "hiddify": "no",
+    "surge": "no",
+    "quantumult-x": "no",
+    "stash": "no",
+    "loon": "no"
+  },
+  "pros": [
+    "档位和付款周期丰富",
+    "含马来西亚与欧洲节点",
+    "有节假日限时小档"
+  ],
+  "limits": [
+    "无第三方订阅",
+    "退款不公布固定比例与期限",
+    "测速为 2026 年 5 月品牌方提供"
+  ],
+  "audience": [
+    "看重单价的人",
+    "需要欧洲或马来西亚节点的人"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

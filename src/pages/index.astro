@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import Head from '../components/common/Head.astro';
+import Faq from '../components/common/Faq.astro';
+import ArticleList from '../components/common/ArticleList.astro';
+import BrandCard from '../components/subscription/BrandCard.astro';
+import Status from '../components/subscription/Status.astro';
+import BuyButton from '../components/subscription/BuyButton.astro';
+import SlotCompare from '../components/benchmarks/SlotCompare.astro';
+import { brands, planCount, thirdParty, officialOnly, unconfirmed, reportBrands, slotReports, slotImage, verifiedAt } from '../lib/data';
+import { allOffers, lowestMonthly, yuan, offers } from '../lib/pricing';
+import { CATEGORIES } from '../lib/categories';
+import { TOOL_LINKS } from '../lib/nav';
+import { CLIENTS } from '../data/clients';
+import { PROTOCOLS } from '../data/protocols';
+import { DEVICES } from '../data/devices';
+import { FAQ } from '../data/faq';
+import { getArticles } from '../lib/articles';
+import { SITE_NAME, SITE_NAME_EN, SITE_SLOGAN, SITE_URL } from '../../site.config.mjs';
+
+const articles = await getArticles();
+const top = brands[0]!;
+const topLow = lowestMonthly(top)!;
+const featured = brands.slice(0, 8);
+const rows = (slug: string, n: number) => CATEGORIES.find((c) => c.slug === slug)!.rows(brands).slice(0, n);
+const monthlyVsAnnual = brands.slice(0, 6).map((b) => { const l = lowestMonthly(b)!; const a = offers(l.plan).find((o) => o.cycle === 'annual'); return { b, l, a }; });
+const minMonthly = Math.min(...allOffers(brands).filter((o) => o.cycle === 'monthly' && o.plan.group === 'cycle').map((o) => o.price));
+const regions = [...new Set(brands.flatMap((b) => b.regions))].length;
+const supportCount = (id: string) => brands.filter((b) => ['yes', 'contact', 'plan'].includes(b.clients[id]!)).length;
+const names = (list: typeof brands) => list.filter((b) => b.name);
+const homeFaq = [0, 2, 4, 14, 38].map((i) => FAQ[i]!);
+const news = [
+  { d: '2026-12-03', t: `品牌资料库更新，本站据此核查 ${brands.length} 个订阅档案。`, h: '/subscriptions/' },
+  { d: '2026-11-29', t: '灵动云晚间 20:00–21:00 节点延迟记录：60 节点全部响应。', h: '/reports/lingdong/' },
+  { d: '2026-10', t: '微风网络、无忧连接资料注明：10 月起新订单只能使用官方客户端，老订阅不受影响。', h: '/subscriptions/breezenet/' },
+  { d: '2026-10', t: 'Firefly、灵猫网络资料注明：10 月起新订单不再提供订阅链接。', h: '/subscriptions/firefly/' },
+];
+const eco = (ids: string[]) => ids.map((id) => CLIENTS.find((c) => c.id === id)!);
+const ecosystems = [
+  { no: '12', title: 'Clash订阅生态中心', slug: 'clash', ids: ['clash', 'clash-verge', 'mihomo'] },
+  { no: '13', title: 'v2rayN订阅生态中心', slug: 'v2rayn', ids: ['v2rayn', 'v2rayng'] },
+  { no: '14', title: 'Shadowrocket订阅生态中心', slug: 'shadowrocket', ids: ['shadowrocket', 'stash', 'loon'] },
+  { no: '15', title: 'sing-box订阅生态中心', slug: 'sing-box', ids: ['sing-box', 'hiddify'] },
+];
+---
+<Base title="机场订阅2027 - 机场订阅推荐、Clash与v2rayN订阅服务指南"
+  description="机场订阅2027提供机场订阅推荐、订阅套餐比较、Clash、v2rayN、Shadowrocket客户端兼容性查询、网络协议知识及订阅使用指南，帮助用户了解不同机场订阅服务并找到适合自己的套餐。"
+  jsonLd={[
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: SITE_NAME, alternateName: SITE_NAME_EN, inLanguage: 'zh-CN' },
+    { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/apple-touch-icon.png`, slogan: SITE_SLOGAN },
+  ]}>
+
+  <div data-pagefind-ignore>
+  <!-- 01 导航见 Header；02 Hero -->
+  <div class="wrap pt-4">
+    <div class="bento">
+      <section class="card card-dark c8 !p-6 md:!p-10">
+        <p class="text-xs font-semibold tracking-[0.14em] text-teal-300">AIRPORT SUBSCRIPTION 2027 · 前瞻选购指南</p>
+        <h1 class="!text-[clamp(1.75rem,1.2rem+2.6vw,3.4rem)] text-white"><span class="inline-block">2027机场订阅 ·</span> <span class="inline-block">一站式订阅选择</span><span class="inline-block">与使用指南</span></h1>
+        <p class="!text-lg">{SITE_SLOGAN}</p>
+        <!-- 03 搜索中心 -->
+        <form action="/search/" method="get" role="search" class="mt-2 flex flex-wrap gap-2">
+          <label class="field min-w-0 flex-1 basis-56"><span class="sr-only">搜索机场订阅</span><input type="search" name="q" placeholder="搜索品牌、套餐、客户端、协议或故障" /></label>
+          <button class="btn" type="submit">搜索订阅</button>
+        </form>
+        <div class="chips">{[['/clients/clash/', 'Clash订阅'], ['/clients/shadowrocket/', '小火箭订阅'], ['/subscriptions/monthly/', '月付'], ['/subscriptions/pay-as-you-go/', '不限时'], ['/troubleshooting/', '订阅失败']].map(([h, l]) => <a class="chip" href={h}>{l}</a>)}</div>
+      </section>
+      <aside class="card c4">
+        <span class="badge t-ok self-start">编辑首要推荐 · {top.id}</span>
+        <h2 class="!text-2xl">{top.name}</h2>
+        <p><span class="price">{yuan(topLow.price)}</span> <span class="sub">/月起 · {topLow.plan.trafficGB} GB</span></p>
+        <div><Status brand={top} /></div>
+        <p>{top.summary}</p>
+        <div class="foot"><BuyButton brand={top} /><a class="btn btn-ghost" href={`/subscriptions/${top.slug}/`}>订阅档案</a></div>
+        <p class="sub">站长指定编辑推荐，非测速排名。</p>
+      </aside>
+    </div>
+  </div>
+
+  <section class="section"><div class="wrap"><Head no="04 · 核心知识" title="什么是机场订阅" href="/guides/what-is-subscription/" more="新手基础" />
+    <div class="bento">
+      <div class="card c4"><h3>订阅是使用权</h3><p>购买一段时间或一定流量的服务。交付形式可能是官方客户端账号，也可能是订阅链接。</p></div>
+      <div class="card c4"><h3>链接等于凭证</h3><p>订阅链接带有账号令牌，泄露后他人可能消耗你的流量。<a href="/guides/subscription-links/">了解订阅链接</a></p></div>
+      <div class="card c4"><h3>客户端支持分两种</h3><p>能用官方客户端，不代表能导入 Clash 或 v2rayN。<a href="/articles/subscription-vs-official-client/">看区别</a></p></div>
+    </div></div></section>
+
+  <section class="section section-dark"><div class="wrap"><Head no="05 · 数据概览" title="订阅数据控制台" sub={`资料核查日期 ${verifiedAt}`} />
+    <div class="bento">{[[brands.length, '品牌订阅档案'], [planCount, '套餐条目'], [thirdParty.length, '可用或可申请第三方订阅'], [officialOnly.length, '仅官方客户端'], [reportBrands.length, '有实测记录的品牌'], [yuan(minMonthly), '最低月付标价（含限时档）'], [regions, '节点地区类别'], [unconfirmed.length, '订阅政策待确认']].map(([v, l]) => <div class="card c3"><span class="price">{v}</span><span class="sub">{l}</span></div>)}</div></div></section>
+
+  <section class="section"><div class="wrap"><Head no="06 · 智能匹配" title="按需求匹配机场订阅" sub="规则过滤，逐条说明原因" />
+    <form action="/finder/" method="get" class="card card-dark"><p>必要条件先过滤：预算、流量、客户端、协议、是否必须第三方订阅。</p><div class="flex flex-wrap gap-2"><a class="btn" href="/finder/">打开智能匹配工具</a><a class="btn btn-ghost" href="/compare/">多品牌比较</a></div></form></div></section>
+
+  <section class="section section-alt"><div class="wrap"><Head no="07 · 编辑精选" title="核心机场订阅推荐榜" sub="固定编辑顺序（非测速名次），购买链接为推广链接" href="/subscriptions/#editorial" />
+    <div class="bento">{featured.map((b) => <div class="c3 grid"><BrandCard brand={b} rank /></div>)}</div></div></section>
+
+  <section class="section"><div class="wrap"><Head no="08 · 品牌目录" title="全部机场订阅品牌目录" href="/subscriptions/" />
+    <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{names(brands).map((b) => { const l = lowestMonthly(b); return <li><a class="flex justify-between gap-2 rounded-xl border border-line px-4 py-3 text-ink" href={`/subscriptions/${b.slug}/`}><span><span class="file-no mr-2">{String(b.order).padStart(2, '0')}</span>{b.name}</span><span class="sub">{l ? `${yuan(l.price)}起` : ''}</span></a></li>; })}</ul></div></section>
+
+  <section class="section section-alt"><div class="wrap"><Head no="09 · 第三方订阅" title="支持第三方订阅的品牌目录" sub="以资料明确表述为准，部分品牌同时注明不推荐" href="/subscriptions/#third-party" />
+    <div class="bento">{thirdParty.map((b) => <article class="card c3"><h3><a href={`/subscriptions/${b.slug}/`}>{b.name}</a></h3><div><Status brand={b} /></div><p>{b.subscription.note}</p></article>)}</div></div></section>
+
+  <section class="section"><div class="wrap"><div class="bento">
+    <div class="card c6"><Head no="10 · 官方客户端" title="官方客户端服务目录" /><p>以下品牌资料写明只使用官方客户端或不发放订阅链接：</p><div class="chips">{officialOnly.map((b) => <a class="chip" href={`/subscriptions/${b.slug}/`}>{b.name}</a>)}</div><p class="sub">另有 {unconfirmed.length} 家仅注明“不推荐”订阅，无法确认能否领取。</p></div>
+    <div class="card c6"><Head no="11 · 获取方式" title="订阅获取方式及服务限制" /><ul class="list-disc space-y-1 pl-5 text-[15px]"><li>账号登录官方客户端：最常见。</li><li>面板提供通用订阅：资料明确的以梯子云为代表。</li><li>联系客服确认：如灵动云的订阅链接。</li><li>网上转售的订阅链接和网盘客户端均非官方渠道。</li></ul><p><a href="/articles/why-no-third-party-subscription/">为什么部分机场不提供第三方订阅 →</a></p></div>
+  </div></div></section>
+
+  <section class="section section-alt"><div class="wrap"><div class="bento">
+    {ecosystems.map((e) => <div class="card c6"><Head no={`${e.no} · 客户端`} title={e.title} /><p class="sub">资料中有明确说法（含需客服确认）的品牌：{supportCount(e.slug)}</p><ul class="space-y-2">{eco(e.ids).map((c) => <li><strong>{c.name}</strong><span class="sub block">{c.platforms} · {c.status}</span></li>)}</ul><div class="foot"><a class="btn btn-ghost" href={`/clients/${e.slug}/`}>进入专区</a></div></div>)}
+  </div></div></section>
+
+  <section class="section"><div class="wrap"><Head no="16 · 其他客户端" title="其他客户端兼容性入口" href="/clients/" more="客户端中心" />
+    <div class="chips">{eco(['flclash', 'hiddify', 'surge', 'quantumult-x', 'stash', 'loon']).map((c) => <a class="chip" href="/clients/other/">{c.name}</a>)}<a class="chip" href="/clients/clash-verge/">Clash Verge Rev</a><a class="chip" href="/clients/mihomo/">Mihomo</a><a class="chip" href="/clients/v2rayng/">v2rayNG</a><a class="chip" href="/tools/compatibility/">兼容性查询</a></div></div></section>
+
+  <section class="section section-alt"><div class="wrap"><div class="bento">
+    <div class="card c4"><Head no="17 · SS" title="Shadowsocks订阅专区" /><p>{PROTOCOLS[0]!.intro}</p><p class="sub">资料列出 SS 的品牌：{brands.filter((b) => b.protocols.includes('Shadowsocks')).length}</p><div class="foot"><a class="btn btn-ghost" href="/protocols/shadowsocks/">SS机场订阅</a></div></div>
+    <div class="card c4"><Head no="18 · VLESS" title="VLESS与REALITY知识专区" /><p>{PROTOCOLS[1]!.intro}</p><p class="sub">VLESS：{brands.filter((b) => b.protocols.includes('VLESS')).length} 家；明确写出 REALITY：{brands.filter((b) => b.protocols.includes('REALITY')).length} 家</p><div class="foot"><a class="btn btn-ghost" href="/protocols/vless/">VLESS订阅</a><a class="btn btn-ghost" href="/protocols/reality/">REALITY</a></div></div>
+    <div class="card c4"><Head no="19 · 更多协议" title="其他网络协议知识" /><ul class="space-y-2">{PROTOCOLS.slice(3).map((p) => <li><a href={`/protocols/${p.slug}/`}>{p.name}机场订阅</a></li>)}<li><a href="/articles/subscription-protocol-differences/">协议区别对比</a></li></ul></div>
+  </div></div></section>
+
+  <section class="section"><div class="wrap"><Head no="20 · 价格研究" title="订阅套餐价格研究" sub="月付标价从低到高（前 6）" href="/pricing/" />
+    <div class="bento">{rows('budget', 6).map((r) => <div class="card c4"><h3><a href={`/subscriptions/${r.brand.slug}/#套餐价格`}>{r.brand.name}</a></h3><p><span class="price">{r.main}</span></p><p class="sub">{r.plan?.name} · {r.extra}</p></div>)}</div></div></section>
+
+  <section class="section section-alt"><div class="wrap"><Head no="21 · 周期成本" title="月付及年付成本比较" sub="编辑推荐前 6 家的最低月付档" href="/tools/cost-calculator/" more="成本计算器" />
+    <div class="table-wrap"><table class="rtable"><thead><tr><th>品牌</th><th>套餐</th><th>月付 ×12</th><th>年付</th><th>差额</th></tr></thead><tbody>{monthlyVsAnnual.map(({ b, l, a }) => <tr><th scope="row">{b.name}</th><td data-label="套餐">{l.plan.name} {l.plan.trafficGB}GB</td><td data-label="月付×12">{yuan(Math.round(l.price * 1200) / 100)}</td><td data-label="年付">{a ? yuan(a.price) : '未列'}</td><td data-label="差额">{a ? `省 ${yuan(Math.round((l.price * 12 - a.price) * 100) / 100)}` : '—'}</td></tr>)}</tbody></table></div></div></section>
+
+  <section class="section"><div class="wrap"><div class="bento">
+    <div class="card c6"><Head no="22 · 大流量" title="大流量订阅套餐专区" href="/subscriptions/high-traffic/" /><ul class="space-y-2">{rows('high-traffic', 5).map((r) => <li><a href={`/subscriptions/${r.brand.slug}/`}>{r.brand.name}</a><span class="sub block">{r.main} · {r.extra}</span></li>)}</ul></div>
+    <div class="card c6"><Head no="23 · 不限时" title="不限时及按量付费订阅专区" href="/subscriptions/pay-as-you-go/" /><ul class="space-y-2">{rows('pay-as-you-go', 5).map((r) => <li><a href={`/subscriptions/${r.brand.slug}/`}>{r.brand.name}</a><span class="sub block">{r.main} · {r.extra}</span></li>)}</ul><p class="sub">收录资料中没有按量后付费套餐。</p></div>
+    <div class="card card-dark c6"><Head no="24 · 专线" title="专线机场订阅专区" /><p>资料写明 IEPL 或 IPLC 的品牌共 {rows('dedicated', 99).length} 家。线路为品牌描述，未经独立核验；部分按套餐档位区分。</p><div class="foot"><a class="btn" href="/subscriptions/dedicated/">专线机场订阅</a></div></div>
+    <div class="card c6"><Head no="25 · 稳定与性价比" title="稳定与性价比订阅专区" /><p>稳定性看有日期的记录与自己的试用；性价比看按用量换算的单价。</p><div class="foot"><a class="btn btn-ghost" href="/subscriptions/stable/">稳定机场订阅</a><a class="btn btn-ghost" href="/subscriptions/value/">性价比机场订阅</a></div></div>
+  </div></div></section>
+
+  <section class="section section-alt"><div class="wrap">
+    <Head no="26–28 · 设备中心" title="按设备选择订阅客户端" href="/devices/" />
+    <div class="bento">
+      <div class="card c4"><h3><a href="/devices/windows/">Windows订阅客户端中心</a></h3><p>{DEVICES[0]!.intro}</p><p class="sub">资料列明支持：{brands.filter((b) => b.os.includes('windows')).length} 家</p></div>
+      <div class="card c4"><h3>iOS及Android订阅中心</h3><p><a href="/devices/ios/">iPhone / iPad 订阅</a>（{brands.filter((b) => b.os.includes('ios')).length} 家列明）</p><p><a href="/devices/android/">安卓机场订阅</a>（{brands.filter((b) => b.os.includes('android')).length} 家列明）</p></div>
+      <div class="card c4"><h3>macOS及其他设备订阅中心</h3><p><a href="/devices/macos/">Mac 机场订阅</a></p><p><a href="/devices/linux/">Linux 订阅</a></p><p><a href="/devices/router/">路由器与 OpenWrt</a></p></div>
+    </div></div></section>
+
+  <section class="section"><div class="wrap"><Head no="29 · 网络实测" title="真实网络实测报告" sub="历史记录，非实时状态" href="/reports/" /><SlotCompare /></div></section>
+
+  <section class="section section-alt"><div class="wrap"><Head no="30 · 测试图" title="节点延迟及历史测试图" sub="站长提供" href="/reports/" />
+    <div class="bento">{slotReports.map(({ brand, report }) => { const img = slotImage(brand.slug); return img && <a class="card c4 text-ink" href={`/reports/${brand.slug}/`}><img src={img.small} width="640" height="860" loading="lazy" decoding="async" alt={`${brand.name} ${report.slot} 节点延迟测试图`} class="h-64 w-full rounded-lg object-cover object-top" /><strong>{brand.name} · {report.slot}</strong></a>; })}</div></div></section>
+
+  <section class="section"><div class="wrap"><div class="bento">
+    <div class="card c5"><Head no="31 · 情报" title="订阅服务最新情报" /><ul class="space-y-3">{news.map((n) => <li><span class="file-no">{n.d}</span><a class="block" href={n.h}>{n.t}</a></li>)}</ul></div>
+    <div class="card c7"><Head no="32 · 工具箱" title="订阅实用工具箱" href="/tools/" /><div class="grid gap-2 sm:grid-cols-2">{TOOL_LINKS.map((t) => <a class="rounded-lg bg-mist px-3 py-3 text-ink" href={t.href}>{t.label}</a>)}</div></div>
+  </div></div></section>
+
+  <section class="section section-alt"><div class="wrap"><Head no="33 · 原创文章" title="订阅知识文章" href="/articles/" /><ArticleList list={articles.slice(0, 6)} /></div></section>
+
+  <section class="section"><div class="wrap"><Head no="34 · FAQ" title="机场订阅常见问题" href="/faq/" more="全部 40 问" /><Faq items={homeFaq} /></div></section>
+
+  <section class="section"><div class="wrap"><div class="card card-dark !p-6"><Head no="35 · 数据与编辑说明" title="数据来源及编辑推荐说明" />
+    <p>品牌资料与测试记录来自站长提供的材料（核查 {verifiedAt}），本站未逐项独立核实。编辑推荐顺序由站长指定；购买链接为推广链接，本站可能获得佣金。</p>
+    <div class="flex flex-wrap gap-4"><a href="/methodology/">评估标准</a><a href="/editorial-policy/">编辑与商业说明</a></div></div></div></section>
+  </div>
+  <!-- 36 页脚见 Footer -->
+</Base>

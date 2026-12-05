@@ -1,0 +1,44 @@
+{
+  "flycat-slot": {
+    "src": "/images/benchmarks/flycat-slot.webp",
+    "width": 1400,
+    "height": 2003,
+    "small": "/images/benchmarks/flycat-slot-640.webp",
+    "smallWidth": 640
+  },
+  "flyv-slot": {
+    "src": "/images/benchmarks/flyv-slot.webp",
+    "width": 1400,
+    "height": 2111,
+    "small": "/images/benchmarks/flyv-slot-640.webp",
+    "smallWidth": 640
+  },
+  "invisible-slot": {
+    "src": "/images/benchmarks/invisible-slot.webp",
+    "width": 1400,
+    "height": 2104,
+    "small": "/images/benchmarks/invisible-slot-640.webp",
+    "smallWidth": 640
+  },
+  "ladder-slot": {
+    "src": "/images/benchmarks/ladder-slot.webp",
+    "width": 1400,
+    "height": 2100,
+    "small": "/images/benchmarks/ladder-slot-640.webp",
+    "smallWidth": 640
+  },
+  "lingdong-slot": {
+    "src": "/images/benchmarks/lingdong-slot.webp",
+    "width": 1400,
+    "height": 1494,
+    "small": "/images/benchmarks/lingdong-slot-640.webp",
+    "smallWidth": 640
+  },
+  "twilight-slot": {
+    "src": "/images/benchmarks/twilight-slot.webp",
+    "width": 1400,
+    "height": 2110,
+    "small": "/images/benchmarks/twilight-slot-640.webp",
+    "smallWidth": 640
+  }
+}

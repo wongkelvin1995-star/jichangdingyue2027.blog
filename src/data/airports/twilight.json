@@ -1,0 +1,299 @@
+{
+  "id": "AS27-02",
+  "slug": "twilight",
+  "order": 2,
+  "name": "暮光加速",
+  "shortName": "暮光加速",
+  "nameEn": "Twilight",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "BGP 智能路由配 IPLC 专线出口，VLESS 协议，5 个地区 60 个节点。周期套餐从 120 GB 到 1500 GB 四档，另有年付轻量版、三档不限时包与独享定制节点。",
+  "promoUrl": "https://varnexa.twilightaff.com/#/?code=8zm4oNsw",
+  "founded": null,
+  "positioning": "大流量档位机场，至尊版每月 1500 GB 只要 ¥180，全节点 1x、不限速",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+  "regionCounts": null,
+  "lineType": "BGP 智能路由 + IPLC 专线出口",
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "基础版",
+      "group": "cycle",
+      "trafficGB": 120,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 20,
+        "quarterly": 57,
+        "semiannual": 108,
+        "annual": 204
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": true
+    },
+    {
+      "name": "标准版",
+      "group": "cycle",
+      "trafficGB": 300,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 40,
+        "quarterly": 114,
+        "semiannual": 216,
+        "annual": 408
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": true
+    },
+    {
+      "name": "旗舰版",
+      "group": "cycle",
+      "trafficGB": 700,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 100,
+        "quarterly": 285,
+        "semiannual": 540,
+        "annual": 1020
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": true
+    },
+    {
+      "name": "至尊版",
+      "group": "cycle",
+      "trafficGB": 1500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 180,
+        "quarterly": 513,
+        "semiannual": 972,
+        "annual": 1836
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": true
+    },
+    {
+      "name": "年付轻量版",
+      "group": "annualPack",
+      "trafficGB": 70,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 109
+      },
+      "note": "每 30 天刷新",
+      "id": "p5",
+      "couponEligible": false
+    },
+    {
+      "name": "轻量包",
+      "group": "traffic",
+      "trafficGB": 150,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 219
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": false
+    },
+    {
+      "name": "标准包",
+      "group": "traffic",
+      "trafficGB": 400,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 529
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": false
+    },
+    {
+      "name": "大容量包",
+      "group": "traffic",
+      "trafficGB": 800,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 959
+      },
+      "note": null,
+      "id": "p8",
+      "couponEligible": false
+    },
+    {
+      "name": "独享私人定制节点",
+      "group": "custom",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 680
+      },
+      "note": "独立带宽、独立公网 IP，需工单咨询",
+      "id": "p9",
+      "couponEligible": false
+    }
+  ],
+  "longTermRules": [],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "年付轻量版每 30 天刷新 70 GB",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows、macOS、iOS、Android",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "不推荐导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Hulu",
+    "HBO",
+    "Disney+",
+    "DAZN"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude"
+  ],
+  "coupon": {
+    "code": "mm88",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": "周期套餐",
+    "excludes": "年付轻量版",
+    "limit": null
+  },
+  "support": "工单",
+  "supportHours": "24 小时",
+  "refund": "提供退款，具体条件请先询问客服",
+  "trial": "无免费试用",
+  "payment": "支付宝；微信、USDT 需联系客服",
+  "benchmarks": [
+    {
+      "type": "slot-latency",
+      "title": "宽带节点实测图",
+      "when": "2026-11-30 至 2026-12-02 之间，北京时间 01:00–02:00（中国测试）",
+      "date": "2026-11-30",
+      "regions": [
+        {
+          "region": "日本",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 44.5,
+          "minMs": 42,
+          "maxMs": 50
+        },
+        {
+          "region": "台湾",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 61.2,
+          "minMs": 59,
+          "maxMs": 63
+        },
+        {
+          "region": "香港",
+          "nodes": 20,
+          "responded": 20,
+          "avgMs": 70.8,
+          "minMs": 68,
+          "maxMs": 87
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 80.4,
+          "minMs": 77,
+          "maxMs": 85
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 103.1,
+          "minMs": 97,
+          "maxMs": 110
+        }
+      ],
+      "details": [
+        "网络时段：凌晨网络低峰期 / 深度低峰期",
+        "数据来源：站长提供（原套餐真实测试整理）",
+        "节点：60 个，全部有效响应（100%）｜平均延迟 71.8 ms｜最低 42 ms｜最高 110 ms",
+        "辅助策略（不计入统计）：自动选择 79 ms｜故障转移 79 ms｜DIRECT 6 ms",
+        "低延迟节点：日本01 42 ms、日本06 42 ms、日本08 42 ms、日本09 42 ms、日本04 45 ms、日本05 45 ms、日本07 45 ms、日本02 46 ms",
+        "高延迟节点：美国03 110 ms、美国07 107 ms、美国10 105 ms、美国04 / 美国08 104 ms",
+        "推荐主力时段：00:00–06:00 深夜至凌晨档，以及白天常规非拥堵时段",
+        "适合人群：深夜修仙 / 夜猫子党、美股 / 加密行情夜间盯盘、跨时区欧美远程协作、凌晨挂机下载 / AI 跑批",
+        "使用建议：适合主要在深夜与凌晨活跃的熬夜观影党、需要对接欧美工作时间（北京时间凌晨）的跨国自由职业者与留学生、夜间跑大文件同步或 AI 批量任务的开发者，以及偏爱日本 / 台湾低延迟节点的用户。",
+        "说明：数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+      ],
+      "pending": false,
+      "slot": "01:00–02:00",
+      "summary": {
+        "avgMs": 71.8,
+        "minMs": 42,
+        "maxMs": 110,
+        "nodes": 60,
+        "responded": 60
+      }
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "unknown",
+    "discouraged": true,
+    "note": "资料写明“不推荐使用”订阅链接、“不推荐导入”第三方客户端，未说明是否可以领取。需要订阅链接请勿按支持处理。",
+    "howTo": "以官方客户端账号登录为准。"
+  },
+  "clients": {
+    "clash": "unknown",
+    "clash-verge": "unknown",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "unknown",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "四个付款周期齐全",
+    "资料列明支付宝付款，微信与 USDT 可联系客服",
+    "有凌晨 01:00–02:00 的节点延迟记录"
+  ],
+  "limits": [
+    "第三方订阅情况无法确认",
+    "优惠码不适用于年付轻量版",
+    "实测记录在凌晨低峰时段，不能代表晚高峰"
+  ],
+  "audience": [
+    "深夜与凌晨使用较多的人",
+    "接受官方客户端的中高流量用户"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

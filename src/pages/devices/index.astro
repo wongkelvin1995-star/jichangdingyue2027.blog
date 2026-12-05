@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Faq from '../../components/common/Faq.astro';
+import { DEVICES } from '../../data/devices';
+import { brands } from '../../lib/data';
+import { faqBy } from '../../data/faq';
+---
+<Base title="机场订阅设备兼容性中心" description="按 Windows、Android、iOS、macOS、Linux 与路由器查看机场订阅的系统支持、常用客户端和设备限制说明。" crumbs={[{ name: '设备兼容' }]}>
+  <PageHero kicker="设备中心" title="机场订阅设备兼容性" intro="系统支持来自品牌资料的明确列举；未列出不代表一定不能用，请向品牌确认。" />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">设备</p>
+    <div class="bento">{DEVICES.map((d) => <article class="card c4"><h2 class="!text-lg"><a href={`/devices/${d.slug}/`}>{d.h1}</a></h2><p>{d.intro}</p><div class="foot sub">资料列明支持的品牌：{brands.filter((b) => b.os.includes(d.os)).length}</div></article>)}</div>
+    <h2 class="mb-4 mt-10">设备常见问题</h2><Faq items={faqBy('设备')} />
+  </div>
+</Base>

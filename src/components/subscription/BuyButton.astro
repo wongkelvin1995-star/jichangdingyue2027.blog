@@ -1,0 +1,6 @@
+---
+import type { Brand } from '../../types';
+interface Props { brand: Brand; label?: string }
+const { brand, label = `前往${brand.shortName}注册` } = Astro.props;
+---
+<a class="btn btn-jade" href={brand.promoUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">{label}（推广链接）</a>

@@ -1,0 +1,242 @@
+{
+  "id": "AS27-11",
+  "slug": "firefly",
+  "order": 11,
+  "name": "Firefly",
+  "shortName": "Firefly",
+  "nameEn": "Firefly",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "IPLC 专线入门机场，VLESS 协议，约 49 个节点。周期套餐月付 ¥25 起（每月 150 GB），另有年付版与 100 GB 不限时包。",
+  "promoUrl": "https://vip02.fireflyaff.com/#/?code=xoDD1QBg",
+  "founded": "2026 年",
+  "positioning": "IPLC 专线入门机场，月付 ¥25 含 150 GB，主打低延迟与晚高峰稳定",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，49 个节点",
+  "regionCounts": "香港 15、台湾 5、日本 10、新加坡 10、美国 9（2026-07-16 测速图，共 49 个）",
+  "lineType": "IPLC 专线",
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": null,
+  "plans": [
+    {
+      "name": "Lite",
+      "group": "cycle",
+      "trafficGB": 150,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 25,
+        "quarterly": 67,
+        "annual": 240
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": true
+    },
+    {
+      "name": "Plus",
+      "group": "cycle",
+      "trafficGB": 300,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 45,
+        "quarterly": 121,
+        "annual": 432
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": true
+    },
+    {
+      "name": "Blaze",
+      "group": "cycle",
+      "trafficGB": 600,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 85,
+        "quarterly": 229,
+        "annual": 816
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": true
+    },
+    {
+      "name": "Nova",
+      "group": "cycle",
+      "trafficGB": 1000,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 150,
+        "quarterly": 400,
+        "annual": 1360
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": true
+    },
+    {
+      "name": "年付版",
+      "group": "annualPack",
+      "trafficGB": 60,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 96
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": false
+    },
+    {
+      "name": "不限时套餐",
+      "group": "traffic",
+      "trafficGB": 100,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 100
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": false
+    }
+  ],
+  "longTermRules": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows 10 及以上、macOS 10.15 及以上、Android 5.0 及以上、iOS 12.0 及以上",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不提供（2026 年 10 月起新订单只能使用官方客户端）",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "streaming": [
+    "YouTube",
+    "Netflix",
+    "Disney+",
+    "HBO"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Gemini",
+    "Meta AI"
+  ],
+  "coupon": {
+    "code": "firefly",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": "Lite、Plus、Blaze、Nova",
+    "excludes": "年付版",
+    "limit": "新用户专享"
+  },
+  "support": "在线客服",
+  "supportHours": "7×24 小时在线，夜间由 AI 客服值守",
+  "refund": "通过工单申请，以客服答复为准",
+  "trial": null,
+  "payment": "支付宝、USDT",
+  "benchmarks": [
+    {
+      "type": "vendor-speed",
+      "title": "品牌方提供测速",
+      "when": "2026-07-16 01:14",
+      "date": "2026-07-16",
+      "regions": [
+        {
+          "region": "香港",
+          "nodes": 15,
+          "speedMBs": 542,
+          "speedMbps": 4335,
+          "tlsMs": 108
+        },
+        {
+          "region": "台湾",
+          "nodes": 5,
+          "speedMBs": 77,
+          "speedMbps": 612,
+          "tlsMs": 184
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "speedMBs": 45,
+          "speedMbps": 357,
+          "tlsMs": 134
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "speedMBs": 266,
+          "speedMbps": 2126,
+          "tlsMs": 104
+        },
+        {
+          "region": "美国",
+          "nodes": 9,
+          "speedMBs": 11,
+          "speedMbps": 90,
+          "tlsMs": 248
+        }
+      ],
+      "details": [
+        "测试工具：MiaoKo 测速机器人（32 线程），VLESS 协议",
+        "测试线路：珠海联通 9 Gbps 测试线路",
+        "测试节点：共 49 个",
+        "异常节点：香港0001 节点速度为 0，新加坡0004 节点只有 6.40 KB/s；图中共 49 个节点，没有美国0007",
+        "说明：1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "official-only",
+    "discouraged": false,
+    "note": "2026 年 10 月起新订单只能使用官方客户端。",
+    "howTo": "官网下载官方客户端并登录账号。"
+  },
+  "clients": {
+    "clash": "no",
+    "clash-verge": "no",
+    "mihomo": "no",
+    "v2rayn": "no",
+    "v2rayng": "no",
+    "shadowrocket": "no",
+    "sing-box": "no",
+    "flclash": "no",
+    "hiddify": "no",
+    "surge": "no",
+    "quantumult-x": "no",
+    "stash": "no",
+    "loon": "no"
+  },
+  "pros": [
+    "不限速、不限设备",
+    "有品牌方 AI 与流媒体解锁检测明细",
+    "退款可通过工单申请"
+  ],
+  "limits": [
+    "新订单不提供订阅",
+    "品牌方检测中 OpenAI、Gemini 有多个节点失败，香港节点全部失败",
+    "付款仅列支付宝与 USDT"
+  ],
+  "audience": [
+    "接受官方客户端的入门用户",
+    "多设备用户"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../common/PageHero.astro';
+import Faq from '../common/Faq.astro';
+import Status from './Status.astro';
+import BuyButton from './BuyButton.astro';
+import BrandCard from './BrandCard.astro';
+import PlanTable from '../pricing/PlanTable.astro';
+import Report from '../benchmarks/Report.astro';
+import { brands, hasData, slotImage } from '../../lib/data';
+import { NA, OS_LABEL, SUB_STATUS } from '../../lib/labels';
+import { lowestMonthly, yuan } from '../../lib/pricing';
+import { CLIENTS } from '../../data/clients';
+import type { Brand } from '../../types';
+
+interface Props { brand: Brand }
+const { brand: b } = Astro.props;
+const low = lowestMonthly(b);
+const reports = b.benchmarks.filter(hasData);
+const pending = b.benchmarks.filter((x) => x.pending);
+const status = SUB_STATUS[b.subscription.status].label;
+const aliases = [b.nameEn, ...b.aliases].filter((x) => x && x !== b.name);
+const named = (id: string) => b.clients[id] ?? 'unknown';
+const others = CLIENTS.filter((c) => !['clash', 'v2rayn', 'shadowrocket', 'sing-box'].includes(c.id));
+const clientText = (id: string, label: string) => {
+  const v = named(id);
+  if (v === 'yes') return `资料明确写明可在 ${label} 中使用或导入。具体订阅格式与版本要求以品牌面板为准。`;
+  if (v === 'contact') return `${label} 的使用需联系客服确认并获取订阅，${b.subscription.scope ?? '适用套餐'}以客服答复为准。`;
+  if (v === 'no') return `${b.name}资料写明仅用官方客户端或不发放订阅，不支持 ${label}。`;
+  return `资料未明确说明是否支持 ${label}。协议匹配不等于品牌提供订阅，购买前请向客服确认。`;
+};
+const faq = [
+  { q: `${b.name}可以用第三方客户端订阅吗？`, a: `${status}。${b.subscription.note}` },
+  ...(low ? [{ q: `${b.name}最低多少钱一个月？`, a: `按 ${b.verifiedAt} 核查的资料，最低月付套餐是${low.plan.name}，${yuan(low.price)}/月，${low.plan.trafficGB} GB。以结算页为准。` }] : []),
+  { q: `${b.name}的设备数量有限制吗？`, a: b.devices ?? '资料未说明设备数量限制，请向客服确认。' },
+  { q: `${b.name}能退款吗？`, a: b.refund ? `资料记载：${b.refund}。具体以品牌官方售后政策为准。` : '资料未说明退款政策，购买前请先向客服确认，不要默认可以退款。' },
+];
+const toc = ['介绍', '订阅政策', '客户端', '协议线路', '套餐价格', '设备支付', '售后', '实测', '适用与限制', 'FAQ'];
+const near = brands.filter((x) => x.slug !== b.slug && x.subscription.status === b.subscription.status).slice(0, 3);
+const rows = (list: [string, string | null | undefined][]) => list;
+---
+<Base
+  title={`${b.name}机场订阅：套餐价格、订阅支持与客户端兼容`}
+  description={`${b.name}订阅档案：${status}。${low ? `月付 ${yuan(low.price)} 起，` : ''}含套餐价格、协议与节点、客户端兼容、优惠码与售后说明，资料核查于 ${b.verifiedAt}。`}
+  crumbs={[{ name: '订阅目录', href: '/subscriptions/' }, { name: b.name }]}
+>
+  <PageHero kicker={`订阅档案 ${b.id}`} title={`${b.name}${b.nameEn && b.nameEn !== b.name ? `（${b.nameEn}）` : ''}订阅档案`} intro={b.positioning && !b.positioning.includes('34 家') ? b.positioning : b.summary}>
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      <Status brand={b} />
+      <span class="text-sm text-slate-300">编辑推荐顺序第 {b.order} 位 · 资料核查 {b.verifiedAt}</span>
+    </div>
+    <div class="mt-5 flex flex-wrap gap-3"><BuyButton brand={b} />{b.officialSite && <a class="btn btn-ghost" href={b.officialSite} target="_blank" rel="nofollow noopener noreferrer">官网 {b.officialSite.replace('https://', '')}</a>}</div>
+  </PageHero>
+
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">品牌档案</p>
+    <p class="sr-only">{[b.name, ...aliases, ...b.plans.map((p) => p.name)].join('、')}</p>
+    <nav class="chips mb-6" aria-label="本页目录">{toc.map((t) => <a class="chip" href={`#${t}`}>{t}</a>)}</nav>
+
+    <div class="bento">
+      <section class="card c8" id="介绍"><h2>1. 品牌基本介绍</h2><p>{b.summary}</p>{aliases.length > 0 && <p class="sub">英文名与别名：{aliases.join('、')}</p>}{b.founded && <p class="sub">成立时间（品牌资料）：{b.founded}</p>}</section>
+      <section class="card c4"><h2>2. 订阅服务定位</h2><p>{low ? <>周期套餐 <span class="price">{yuan(low.price)}</span> /月起</> : '未列月付价格'}</p><p>共 {b.plans.length} 个套餐条目</p></section>
+
+      <section class="card c6" id="订阅政策"><h2>3. 订阅支持情况</h2><div><Status brand={b} /></div><p>{b.subscription.note}</p></section>
+      <section class="card c6"><h2>4. 订阅获取方式</h2><p>{b.subscription.howTo}</p></section>
+      <section class="card c4"><h2>5. 订阅适用条件</h2><p>{b.subscription.scope ?? (b.subscription.status === 'official-only' ? '不适用：以官方客户端账号方式使用。' : '资料未单独列出适用套餐或额外费用。')}</p><p class="sub">订阅链接有效期与更新频率：{NA}</p></section>
+      <section class="card c4"><h2>6. 第三方订阅说明</h2><p>{b.thirdPartyText ?? NA}</p>{b.subscriptionText && <p>订阅链接：{b.subscriptionText}</p>}</section>
+      <section class="card c4"><h2>7. 官方客户端说明</h2><p>{b.usage ?? NA}</p><p class="sub">支持系统：{b.os.length ? b.os.map((o) => OS_LABEL[o]).join('、') : NA}</p><p class="sub">请只从官网下载客户端。</p></section>
+
+      <section class="card c6" id="客户端"><h2>8. Clash 兼容性</h2><div><Status compat={named('clash')} /></div><p>{clientText('clash', 'Clash')}</p></section>
+      <section class="card c6"><h2>9. v2rayN 兼容性</h2><div><Status compat={named('v2rayn')} /></div><p>{clientText('v2rayn', 'v2rayN')}</p></section>
+      <section class="card c6"><h2>10. Shadowrocket 兼容性</h2><div><Status compat={named('shadowrocket')} /></div><p>{clientText('shadowrocket', 'Shadowrocket')}</p></section>
+      <section class="card c6"><h2>11. sing-box 兼容性</h2><div><Status compat={named('sing-box')} /></div><p>{clientText('sing-box', 'sing-box')}</p></section>
+      <section class="card"><h2>12. 其他客户端兼容性</h2><ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{others.map((c) => <li class="flex items-center justify-between gap-2 rounded-lg bg-mist px-3 py-2 text-sm"><span>{c.name}</span><Status compat={named(c.id)} /></li>)}</ul></section>
+
+      <section class="card c4" id="协议线路"><h2>13. 网络协议支持</h2><div class="chips">{b.protocols.map((p) => <span class="chip">{p}</span>)}</div><p class="sub">仅列资料写明的协议，不代表每个节点或套餐都具备。</p></section>
+      <section class="card c8"><h2>14. 网络线路与节点地区</h2><p>线路：{b.lineType ?? NA}</p><p>节点地区：{b.regionsText ?? NA}</p>{b.regionCounts && <p>各地区节点数：{b.regionCounts}</p>}<p>倍率：{b.multiplier ?? NA}</p>{b.streaming.length > 0 && <p class="sub">品牌说明的流媒体：{b.streaming.join('、')}；AI 工具：{b.ai.join('、') || NA}。可用性以实际为准。</p>}</section>
+    </div>
+
+    <section class="mt-10" id="套餐价格"><h2 class="mb-4">15. {b.name}套餐价格表</h2><PlanTable brand={b} /></section>
+
+    <div class="bento mt-8">
+      <section class="card c6"><h2>16. 订阅流量及周期</h2><ul class="list-disc pl-5 text-[15px]">{b.trafficRules.map((r) => <li>{r}</li>)}</ul></section>
+      <section class="card c6" id="设备支付"><h2>17. 设备限制</h2><p>{b.devices ?? NA}</p></section>
+      <section class="card c6"><h2>18. 支付方式</h2><p>{b.payment ?? `${NA}，以结算页为准。`}</p></section>
+      <section class="card c6"><h2>19. 优惠信息</h2>{b.coupon ? <><p>优惠码：<strong class="font-mono text-xl">{b.coupon.code}</strong></p><p>{[b.coupon.discountText ? `折扣：${b.coupon.discountText}` : '折扣比例未注明', b.coupon.appliesTo && `适用：${b.coupon.appliesTo}`, b.coupon.excludes && `不适用：${b.coupon.excludes}`, b.coupon.limit && `限制：${b.coupon.limit}`].filter(Boolean).join('；')}</p><p class="sub">是否生效以结算页显示为准。</p></> : <p>资料未列优惠码。</p>}</section>
+      <section class="card" id="售后"><h2>20. 售后与退款说明</h2>
+        <dl class="grid gap-3 sm:grid-cols-2">{rows([['客服渠道', b.support], ['客服时间', b.supportHours], ['退款', b.refund], ['试用', b.trial]]).map(([k, v]) => <div><dt class="sub">{k}</dt><dd>{v ?? NA}</dd></div>)}</dl>
+        <p class="sub">遇到节点无法连接或服务不适用，请经品牌官网联系官方客服；如需退款可提出申请，结果以品牌官方政策为准，本站不作退款承诺。</p>
+      </section>
+    </div>
+
+    <section class="mt-10" id="实测"><h2 class="mb-4">21. 网络实测报告</h2>
+      {reports.length ? <><div class="space-y-4">{reports.slice(0, 1).map((r) => <Report report={r} />)}</div><p class="mt-3"><a href={`/reports/${b.slug}/`}>查看{b.name}全部 {reports.length} 条实测记录{slotImage(b.slug) ? '与测试图' : ''} →</a></p></> : <p class="note">本站暂无{b.name}的实测记录，不以任何推测数值代替。</p>}
+      {pending.map((p) => <p class="note mt-3">【{p.title}】{p.when}：测试图尚未提供。</p>)}
+    </section>
+
+    <div class="bento mt-10" id="适用与限制">
+      <section class="card c4"><h2>22. 适用人群</h2><ul class="list-disc pl-5">{b.audience.map((x) => <li>{x}</li>)}</ul></section>
+      <section class="card c4"><h2>23. 优点</h2><ul class="list-disc pl-5">{b.pros.map((x) => <li>{x}</li>)}</ul></section>
+      <section class="card c4"><h2>实际限制</h2><ul class="list-disc pl-5">{b.limits.map((x) => <li>{x}</li>)}</ul></section>
+    </div>
+
+    <section class="mt-10" id="FAQ"><h2 class="mb-4">24. {b.name}常见问题</h2><Faq items={faq} /></section>
+    <p class="note mt-6">数据来源：{b.source}（核查日期 {b.verifiedAt}），本站未逐项独立核实。本页购买链接为推广链接。发现错误请见<a href="/contact/">联系与纠错</a>。</p>
+  </div>
+
+  {near.length > 0 && <div class="wrap section" data-pagefind-ignore><h2 class="mb-4">订阅政策相同的其他品牌</h2><div class="bento">{near.map((x) => <div class="c4 grid"><BrandCard brand={x} /></div>)}</div></div>}
+</Base>

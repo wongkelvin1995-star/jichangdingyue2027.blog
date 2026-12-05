@@ -1,0 +1,228 @@
+{
+  "id": "AS27-14",
+  "slug": "flashleap",
+  "order": 14,
+  "name": "闪跃",
+  "shortName": "闪跃",
+  "nameEn": "FlashLeap",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "全 IPLC 专线、VLESS 协议，50 个节点，支持含 Linux 在内的五个系统。周期套餐月付 ¥24 起，另有 ¥96 年付版。",
+  "promoUrl": "https://vip02.flashleapaff.com/#/?code=lD8lLXqy",
+  "founded": "2026 年",
+  "positioning": "纯 IPLC 专线机场，主打晚高峰稳定，入门档约 ¥0.16/GB",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+  "regionCounts": "香港 15、台湾 5、日本 10、新加坡 10、美国 10（2026-07-18 测速图）",
+  "lineType": "全 IPLC 专线",
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": null,
+  "plans": [
+    {
+      "name": "闪动 Flicker",
+      "group": "cycle",
+      "trafficGB": 150,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 24,
+        "quarterly": 64,
+        "annual": 230
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": true
+    },
+    {
+      "name": "飞跃 Leap",
+      "group": "cycle",
+      "trafficGB": 300,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 44,
+        "quarterly": 118,
+        "annual": 422
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": true
+    },
+    {
+      "name": "瞬移 Teleport",
+      "group": "cycle",
+      "trafficGB": 600,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 84,
+        "quarterly": 226,
+        "annual": 806
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": true
+    },
+    {
+      "name": "跃迁 Warp",
+      "group": "cycle",
+      "trafficGB": 1000,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 134,
+        "quarterly": 369,
+        "annual": 1315
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": true
+    },
+    {
+      "name": "闪跃年付版",
+      "group": "annualPack",
+      "trafficGB": 60,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 96
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": false
+    }
+  ],
+  "longTermRules": [],
+  "trafficRules": [
+    "周期套餐流量按月重置",
+    "所有套餐不限速"
+  ],
+  "devices": "全套餐不限设备",
+  "systemsText": "Windows、macOS、iOS、Android、Linux",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+  ],
+  "coupon": {
+    "code": "shanyue",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": "闪动、飞跃、瞬移、跃迁",
+    "excludes": "闪跃年付版",
+    "limit": null
+  },
+  "support": "在线客服、工单",
+  "supportHours": "工单 24 小时内回复",
+  "refund": "可通过工单申请，以客服答复为准",
+  "trial": null,
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [
+    {
+      "type": "vendor-speed",
+      "title": "品牌方提供测速",
+      "when": "2026-07-18 21:18",
+      "date": "2026-07-18",
+      "regions": [
+        {
+          "region": "香港",
+          "nodes": 15,
+          "speedMBs": 540,
+          "speedMbps": 4322,
+          "tlsMs": 108
+        },
+        {
+          "region": "台湾",
+          "nodes": 5,
+          "speedMBs": 77,
+          "speedMbps": 619,
+          "tlsMs": 193
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "speedMBs": 128,
+          "speedMbps": 1028,
+          "tlsMs": 136
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "speedMBs": 318,
+          "speedMbps": 2547,
+          "tlsMs": 109
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "speedMBs": 11,
+          "speedMbps": 89,
+          "tlsMs": 245
+        }
+      ],
+      "details": [
+        "测试工具：MiaoKo 测速机器人（32 线程），VLESS 协议",
+        "测试线路：珠海联通 9 Gbps 测试线路",
+        "测试节点：共 50 个",
+        "异常节点：新加坡 Singapore08 节点平均速度只有 9.60 KB/s",
+        "说明：1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios",
+    "linux"
+  ],
+  "subscription": {
+    "status": "unknown",
+    "discouraged": true,
+    "note": "资料写明订阅链接不推荐使用，官方不推荐导入 Clash、小火箭等。",
+    "howTo": "以官方客户端账号登录为准。"
+  },
+  "clients": {
+    "clash": "unknown",
+    "clash-verge": "unknown",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "unknown",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "提供 Linux 支持",
+    "退款可通过工单申请",
+    "工单 24 小时内回复"
+  ],
+  "limits": [
+    "没有半年付与不限时流量包",
+    "第三方订阅无法确认",
+    "品牌方测速中新加坡 08 节点速度异常"
+  ],
+  "audience": [
+    "在意 IPLC 线路的长期用户",
+    "Linux 用户"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

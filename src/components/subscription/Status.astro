@@ -1,0 +1,9 @@
+---
+import { SUB_STATUS, COMPAT } from '../../lib/labels';
+import type { Brand, CompatStatus } from '../../types';
+interface Props { brand?: Brand; compat?: CompatStatus }
+const { brand, compat } = Astro.props;
+const info = brand ? SUB_STATUS[brand.subscription.status] : COMPAT[compat ?? 'unknown'];
+const suffix = brand?.subscription.discouraged ? (brand.subscription.status === 'unknown' ? '（品牌不推荐）' : '（品牌不推荐使用链接）') : '';
+---
+<span class={`badge t-${info.tone}${brand ? '' : ' nowrap-badge'}`}>{info.label}{suffix}</span>

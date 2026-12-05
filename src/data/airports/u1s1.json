@@ -1,0 +1,267 @@
+{
+  "id": "AS27-18",
+  "slug": "u1s1",
+  "order": 18,
+  "name": "U1S1（有一说一）",
+  "shortName": "U1S1",
+  "nameEn": "U1S1",
+  "aliases": [
+    "有一说一"
+  ],
+  "officialSite": null,
+  "summary": "资料标注成立于 2023 年。BGP 三网优化加 IEPL 专线出口，Shadowsocks 与 VLESS，节点含欧洲三国，周期套餐月付 ¥20 起。",
+  "promoUrl": "https://pkdj7.vipaff.cc/#/?code=YChFoeTg",
+  "founded": "2023 年",
+  "positioning": "大流量档位的专线机场，最低 ¥20/月含 120 GB，最高每月 1500 GB",
+  "regionsText": "香港、台湾、日本、新加坡、美国、欧洲（英国、德国、法国），共 50+ 个节点",
+  "regionCounts": null,
+  "lineType": "BGP 三网智能优化 + IEPL 专线出口",
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": null,
+  "plans": [
+    {
+      "name": "普通人真够了包",
+      "group": "cycle",
+      "trafficGB": 120,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 20,
+        "quarterly": 54,
+        "semiannual": 102,
+        "annual": 192
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": null
+    },
+    {
+      "name": "你以为用不到包",
+      "group": "cycle",
+      "trafficGB": 300,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 40,
+        "quarterly": 108,
+        "semiannual": 204,
+        "annual": 384
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": null
+    },
+    {
+      "name": "瘾大就拉满包",
+      "group": "cycle",
+      "trafficGB": 700,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 100,
+        "quarterly": 270,
+        "semiannual": 510,
+        "annual": 960
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": null
+    },
+    {
+      "name": "我全都要包",
+      "group": "cycle",
+      "trafficGB": 1500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 180,
+        "quarterly": 486,
+        "semiannual": 918,
+        "annual": 1728
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": null
+    },
+    {
+      "name": "就是好用包",
+      "group": "annualPack",
+      "trafficGB": 60,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 96
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": false
+    },
+    {
+      "name": "定制包",
+      "group": "custom",
+      "trafficGB": null,
+      "monthlyAllowance": false,
+      "prices": {
+        "monthly": 600
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": null
+    }
+  ],
+  "longTermRules": [
+    "季付 9 折、半年付 85 折、年付 8 折"
+  ],
+  "trafficRules": [
+    "每自然月自动重置流量",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows、macOS、iOS、Android、路由器",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO",
+    "DAZN"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude",
+    "Midjourney"
+  ],
+  "coupon": {
+    "code": "U1S1",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": null,
+    "excludes": "就是好用包",
+    "limit": null
+  },
+  "support": "工单",
+  "supportHours": null,
+  "refund": "需通过工单咨询",
+  "trial": null,
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [
+    {
+      "type": "vendor-speed",
+      "title": "品牌方提供测速",
+      "when": "2026-04-04 12:55",
+      "date": "2026-04-04",
+      "regions": [
+        {
+          "region": "香港",
+          "nodes": 20,
+          "speedMBs": 53,
+          "speedMbps": 420,
+          "tlsMs": 216
+        },
+        {
+          "region": "台湾",
+          "nodes": 5,
+          "speedMBs": 51,
+          "speedMbps": 411,
+          "tlsMs": 251
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "speedMBs": 50,
+          "speedMbps": 398,
+          "tlsMs": 254
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "speedMBs": 51,
+          "speedMbps": 408,
+          "tlsMs": 246
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "speedMBs": 27,
+          "speedMbps": 216,
+          "tlsMs": 344
+        },
+        {
+          "region": "马来西亚",
+          "nodes": 2,
+          "speedMBs": 11,
+          "speedMbps": 85,
+          "tlsMs": 457
+        },
+        {
+          "region": "俄罗斯",
+          "nodes": 1,
+          "speedMBs": 10,
+          "speedMbps": 82,
+          "tlsMs": 412
+        }
+      ],
+      "details": [
+        "测试工具：MiaoKo 测速机器人（32 线程），Shadowsocks 协议",
+        "测试线路：珠海联通 9 Gbps 测试线路",
+        "测试节点：共 58 个",
+        "异常节点：美国-10 节点速度为 0，马来西亚-02 节点只有 1.84 KB/s；图中前 3 行是订阅信息，不是节点，没有计入",
+        "说明：1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国",
+    "英国",
+    "法国",
+    "德国",
+    "欧洲"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios",
+    "router"
+  ],
+  "subscription": {
+    "status": "unknown",
+    "discouraged": true,
+    "note": "资料写明订阅链接不推荐使用，官方不推荐导入 Clash、小火箭等。",
+    "howTo": "以官方客户端账号登录为准。"
+  },
+  "clients": {
+    "clash": "unknown",
+    "clash-verge": "unknown",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "unknown",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "节点含英德法",
+    "四档周期套餐与定制包",
+    "客户端资料列有路由器"
+  ],
+  "limits": [
+    "没有不限时流量包",
+    "退款需工单咨询",
+    "品牌方测速为 2026 年 4 月，时间较早"
+  ],
+  "audience": [
+    "大流量与多地区出口需求用户"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

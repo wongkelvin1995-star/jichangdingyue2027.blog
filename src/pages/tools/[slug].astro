@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Calculator from '../../components/tools/Calculators';
+import { Compatibility, ProtocolLookup } from '../../components/tools/Lookup';
+import { FormatCheck, IpLookup, Connection } from '../../components/tools/Network';
+import { TOOL_PAGES, type ToolPage } from '../../data/tools';
+import { brands, slim } from '../../lib/data';
+import { SITE_URL } from '../../../site.config.mjs';
+
+export function getStaticPaths() {
+  return TOOL_PAGES.map((t) => ({ params: { slug: t.slug }, props: { tool: t } }));
+}
+interface Props { tool: ToolPage }
+const { tool: t } = Astro.props;
+const data = slim(brands);
+---
+<Base title={t.title} description={t.description} crumbs={[{ name: '实用工具', href: '/tools/' }, { name: t.h1 }]}
+  jsonLd={[{ '@type': 'SoftwareApplication', name: t.h1, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: `${SITE_URL}/tools/${t.slug}/`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' } }]}>
+  <PageHero kicker="实用工具" title={t.h1} intro={t.intro} />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">实用工具</p>
+    <div data-pagefind-ignore>
+      {t.slug === 'cost-calculator' && <Calculator client:load kind="cost" />}
+      {t.slug === 'per-gb' && <Calculator client:load kind="per-gb" />}
+      {t.slug === 'traffic-calculator' && <Calculator client:load kind="traffic" />}
+      {t.slug === 'coupon' && <Calculator client:load kind="coupon" />}
+      {t.slug === 'renewal-date' && <Calculator client:load kind="renewal" />}
+      {t.slug === 'compatibility' && <Compatibility client:load brands={data} />}
+      {t.slug === 'protocols' && <ProtocolLookup client:load brands={data} />}
+      {t.slug === 'format-check' && <FormatCheck client:load />}
+      {t.slug === 'ip' && <IpLookup client:load />}
+      {t.slug === 'connection' && <Connection client:load />}
+    </div>
+    <noscript><p class="note mt-4">该工具需要启用 JavaScript。</p></noscript>
+    <section class="card mt-8"><h2 class="!text-xl">使用说明</h2><p>{t.description}</p><ul class="list-disc pl-5">{t.how.map((h) => <li>{h}</li>)}</ul><p>{t.example}</p><p>延伸阅读：<a href={t.related.href}>{t.related.label}</a></p></section>
+  </div>
+</Base>

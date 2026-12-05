@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import ArticleList from '../../components/common/ArticleList.astro';
+import Faq from '../../components/common/Faq.astro';
+import { getArticles } from '../../lib/articles';
+import { faqBy } from '../../data/faq';
+const list = (await getArticles()).filter((a) => a.data.path.startsWith('/guides/'));
+---
+<Base title="机场订阅指南与基础教程" description="机场订阅是什么、订阅链接怎么理解、怎么选、续费与流量规则、隐私保护：从零开始的订阅知识指南。" crumbs={[{ name: '订阅知识' }]}>
+  <PageHero kicker="新手指南" title="机场订阅知识与教程" intro="按顺序读完这几篇，再去比较套餐，会少踩很多坑。" />
+  <div class="wrap section" data-pagefind-ignore>
+    <ArticleList list={list} level={2} />
+    <p class="mt-6">更多内容见<a href="/articles/">文章中心</a>与<a href="/troubleshooting/">故障排查</a>。</p>
+    <h2 class="mb-4 mt-10">基础问题</h2><Faq items={faqBy('基础')} />
+  </div>
+</Base>

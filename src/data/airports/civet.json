@@ -1,0 +1,218 @@
+{
+  "id": "AS27-13",
+  "slug": "civet",
+  "order": 13,
+  "name": "灵猫网络",
+  "shortName": "灵猫网络",
+  "nameEn": "",
+  "aliases": [
+    "灵猫"
+  ],
+  "officialSite": null,
+  "summary": "全 IPLC 专线、Shadowsocks 与 VLESS，50 个节点。主力套餐 Small 与 Big 两档，另有年付小包和直播电商定制线路。",
+  "promoUrl": "https://vip02.civetaff.com/#/?code=hYsychWj",
+  "founded": "2026 年",
+  "positioning": "全 IPLC 专线、不限设备的机场，年付性价比高",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+  "regionCounts": "香港 15、台湾 5、日本 10、新加坡 10、美国 10（2026-07-19 测速图）",
+  "lineType": "全 IPLC 专线",
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "Small",
+      "group": "cycle",
+      "trafficGB": 150,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 25,
+        "quarterly": 65,
+        "annual": 195
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": true
+    },
+    {
+      "name": "Big",
+      "group": "cycle",
+      "trafficGB": 300,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 45,
+        "quarterly": 125,
+        "annual": 295
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": true
+    },
+    {
+      "name": "年付小包",
+      "group": "annualPack",
+      "trafficGB": 45,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 85
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": false
+    },
+    {
+      "name": "大流量定制（直播、电商专线）",
+      "group": "custom",
+      "trafficGB": null,
+      "monthlyAllowance": false,
+      "prices": {
+        "monthly": 999
+      },
+      "note": "细节以客服报价为准",
+      "id": "p4",
+      "couponEligible": false
+    }
+  ],
+  "longTermRules": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "按订单日每月自动重置流量",
+    "流量用完可购买加油包补充",
+    "不限速，最大带宽 1000Mbps"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows、macOS、iOS、Android",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不提供（2026 年 10 月起新订单只能使用官方客户端）",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Hulu",
+    "HBO",
+    "Disney+",
+    "HUGO"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Gemini"
+  ],
+  "coupon": {
+    "code": "lingmao",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": "Small、Big",
+    "excludes": "年付小包",
+    "limit": null
+  },
+  "support": "在线客服、工单（增加节点需提交工单）",
+  "supportHours": "全天在线",
+  "refund": "未公布正式退款条款，需咨询客服",
+  "trial": null,
+  "payment": "支付宝、微信",
+  "benchmarks": [
+    {
+      "type": "vendor-speed",
+      "title": "品牌方提供测速",
+      "when": "2026-07-19 17:24",
+      "date": "2026-07-19",
+      "regions": [
+        {
+          "region": "香港",
+          "nodes": 15,
+          "speedMBs": 530,
+          "speedMbps": 4238,
+          "tlsMs": 105
+        },
+        {
+          "region": "台湾",
+          "nodes": 5,
+          "speedMBs": 78,
+          "speedMbps": 626,
+          "tlsMs": 176
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "speedMBs": 134,
+          "speedMbps": 1074,
+          "tlsMs": 137
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "speedMBs": 231,
+          "speedMbps": 1851,
+          "tlsMs": 96
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "speedMBs": 12,
+          "speedMbps": 92,
+          "tlsMs": 252
+        }
+      ],
+      "details": [
+        "测试工具：MiaoKo 测速机器人（32 线程），VLESS 协议",
+        "测试线路：珠海联通 9 Gbps 测试线路",
+        "测试节点：共 50 个",
+        "说明：1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "official-only",
+    "discouraged": false,
+    "note": "2026 年 10 月起新订单只能使用官方客户端。",
+    "howTo": "官网下载官方客户端并登录账号。"
+  },
+  "clients": {
+    "clash": "no",
+    "clash-verge": "no",
+    "mihomo": "no",
+    "v2rayn": "no",
+    "v2rayng": "no",
+    "shadowrocket": "no",
+    "sing-box": "no",
+    "flclash": "no",
+    "hiddify": "no",
+    "surge": "no",
+    "quantumult-x": "no",
+    "stash": "no",
+    "loon": "no"
+  },
+  "pros": [
+    "套餐结构简单",
+    "Big 年付单位流量成本较低",
+    "流量用完可购买加油包"
+  ],
+  "limits": [
+    "新订单不提供订阅",
+    "没有半年付与不限时包",
+    "未公布正式退款条款",
+    "测速为 2026 年 7 月品牌方提供"
+  ],
+  "audience": [
+    "愿意年付的长期用户",
+    "需要定制线路的直播电商用户"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

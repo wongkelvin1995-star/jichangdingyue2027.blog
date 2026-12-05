@@ -1,0 +1,301 @@
+{
+  "id": "AS27-09",
+  "slug": "ladder",
+  "order": 9,
+  "name": "梯子云",
+  "shortName": "梯子云",
+  "nameEn": "LadderCloud",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "按套餐档位区分线路：从基础中转、BGP 三网入口优化到 IEPL 与企业级专线集群，VLESS 协议。官方客户端之外提供通用订阅。",
+  "promoUrl": "https://tiziy01.ladderaff.com/#/?code=LGBPYVFE",
+  "founded": "2025 年",
+  "positioning": "按用量分档的机场，四档常规订阅月付 ¥25 起，最高每月 1600 GB",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+  "regionCounts": "香港 13、台湾 10、日本 10、新加坡 10、美国 7（2026 年 11 月客户端记录）",
+  "lineType": "初阶：基础中转；中阶：BGP 三网入口优化 + 中转出口；高阶：IEPL 专线；顶阶：企业级专线集群",
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+  "plans": [
+    {
+      "name": "初阶网络·基础视界",
+      "group": "cycle",
+      "trafficGB": 125,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 25,
+        "quarterly": 71.25,
+        "semiannual": 135,
+        "annual": 255
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": null
+    },
+    {
+      "name": "中阶加速·极清多线",
+      "group": "cycle",
+      "trafficGB": 350,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 60,
+        "quarterly": 171,
+        "semiannual": 324,
+        "annual": 612
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": null
+    },
+    {
+      "name": "高阶专线·全球智联",
+      "group": "cycle",
+      "trafficGB": 750,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 110,
+        "quarterly": 313.5,
+        "semiannual": 594,
+        "annual": 1122
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": null
+    },
+    {
+      "name": "顶阶商业·全球骨干",
+      "group": "cycle",
+      "trafficGB": 1600,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 190,
+        "quarterly": 541.5,
+        "semiannual": 1026,
+        "annual": 1938
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": null
+    },
+    {
+      "name": "天梯随行·年度保活方案",
+      "group": "annualPack",
+      "trafficGB": 60,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 89
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": null
+    },
+    {
+      "name": "永不限时轻量包",
+      "group": "traffic",
+      "trafficGB": 120,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 169
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": null
+    },
+    {
+      "name": "永不限时标准包",
+      "group": "traffic",
+      "trafficGB": 350,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 449
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": null
+    },
+    {
+      "name": "永不限时精英包",
+      "group": "traffic",
+      "trafficGB": 700,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 849
+      },
+      "note": null,
+      "id": "p8",
+      "couponEligible": null
+    },
+    {
+      "name": "云端独享·私人定制专线",
+      "group": "custom",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 680
+      },
+      "note": "独享公网 IP、独立带宽，约 2–3 个工作日交付；约 2–3 个工作日交付）",
+      "id": "p9",
+      "couponEligible": null
+    }
+  ],
+  "longTermRules": [
+    "季付 95 折、半年付 9 折、年付 85 折"
+  ],
+  "trafficRules": [
+    "所有周期套餐每月重置，未用完的流量不结转到下月",
+    "品牌资料写全程不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows、macOS、Android、iOS（官方自研客户端）",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "提供通用订阅，可用于 Clash、Clash Verge、Shadowrocket、sing-box 等",
+  "thirdPartyText": "支持；建议优先使用官方客户端",
+  "streaming": [
+    "Netflix",
+    "YouTube",
+    "Disney+",
+    "TikTok",
+    "Spotify"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+  ],
+  "coupon": {
+    "code": "tzy888",
+    "rate": null,
+    "discountText": null,
+    "appliesTo": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": "在线客服、工单",
+  "supportHours": null,
+  "refund": "未见正式退款政策，以面板条款或客服书面答复为准",
+  "trial": "未见免费试用说明",
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [
+    {
+      "type": "slot-latency",
+      "title": "宽带节点实测图",
+      "when": "2026-11-30 至 2026-12-02 之间，北京时间 14:00–15:00（中国测试）",
+      "date": "2026-11-30",
+      "regions": [
+        {
+          "region": "台湾",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 60.1,
+          "minMs": 57,
+          "maxMs": 66
+        },
+        {
+          "region": "新加坡",
+          "nodes": 8,
+          "responded": 8,
+          "avgMs": 78.9,
+          "minMs": 75,
+          "maxMs": 82
+        },
+        {
+          "region": "香港",
+          "nodes": 20,
+          "responded": 20,
+          "avgMs": 84.8,
+          "minMs": 68,
+          "maxMs": 207
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 100,
+          "minMs": 97,
+          "maxMs": 105
+        },
+        {
+          "region": "日本",
+          "nodes": 1,
+          "responded": 0,
+          "avgMs": null,
+          "minMs": null,
+          "maxMs": null
+        }
+      ],
+      "details": [
+        "网络时段：下午办公网络平稳期 / 下午网络活跃期",
+        "数据来源：站长提供（原套餐节点测试）",
+        "节点：截图中可识别 49 个（新加坡01、06 未展示，不计入），响应 48 个，超时 1 个（日本01），响应率 98.0%｜平均延迟 81.8 ms｜最低 57 ms｜最高 207 ms",
+        "异常节点：日本01 超时、香港04 203 ms、香港20 207 ms",
+        "低延迟节点：台湾09 57 ms、台湾01 58 ms、台湾08 58 ms、台湾04 59 ms、台湾05 59 ms、台湾07 59 ms",
+        "推荐主力时段：13:30–17:30 工作日下午办公档",
+        "适合人群：跨境电商 / 外贸下午办公、程序员 / 科研文献检索、台 / 新 / 港多节点轮换族、AI 生产力长时在线用户",
+        "使用建议：适合工作日下午长时间挂机办公的跨境电商运营与海外社媒矩阵管理、调试 GitHub / API 和查文献的程序员与科研人员，尤其推荐偏爱台湾低延迟与香港大容量节点备份的商务办公用户；本次日本只有 1 个节点且超时，重度日区需求者慎选。",
+        "说明：数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+      ],
+      "pending": false,
+      "slot": "14:00–15:00",
+      "summary": {
+        "avgMs": 81.8,
+        "minMs": 57,
+        "maxMs": 207,
+        "nodes": 49,
+        "responded": 48
+      }
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "supported",
+    "discouraged": false,
+    "note": "资料写明提供通用订阅，可用于 Clash、Clash Verge、Shadowrocket、sing-box 等；建议优先使用官方客户端。",
+    "howTo": "购买套餐后按官网面板指引获取订阅链接并导入客户端。"
+  },
+  "clients": {
+    "clash": "yes",
+    "clash-verge": "yes",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "yes",
+    "sing-box": "yes",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "资料明确提供通用订阅",
+    "套餐形态覆盖订阅、年付、不限时与独享定制",
+    "资料列明支付宝、微信、USDT"
+  ],
+  "limits": [
+    "不同档位线路差别大，初阶为基础中转",
+    "未见正式退款政策与试用说明",
+    "优惠码折扣比例未注明",
+    "下午实测日本节点超时"
+  ],
+  "audience": [
+    "必须使用第三方客户端订阅的人",
+    "按用量分档选择的人"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

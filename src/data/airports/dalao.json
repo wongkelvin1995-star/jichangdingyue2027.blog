@@ -1,0 +1,251 @@
+{
+  "id": "AS27-05",
+  "slug": "dalao",
+  "order": 5,
+  "name": "大佬云",
+  "shortName": "大佬云",
+  "nameEn": "DalaoYun",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "2026 年新上线的低价专线机场，IEPL 专线、VLESS 协议、60 个节点，最低月付 ¥19.99，另有年付活动包和两档不限时流量包。",
+  "promoUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=9xplPtHj",
+  "founded": null,
+  "positioning": "2026 年新上线的低价专线机场，最低月付 ¥19.99，全节点 1x、不限设备",
+  "regionsText": "香港、台湾、日本、新加坡、美国、韩国，共 6 个地区，60 个节点",
+  "regionCounts": null,
+  "lineType": "IEPL 专线",
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": "周期套餐全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "初云·福利版",
+      "group": "cycle",
+      "trafficGB": 120,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 19.99
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": true
+    },
+    {
+      "name": "初云·进阶版",
+      "group": "cycle",
+      "trafficGB": 150,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 25
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": true
+    },
+    {
+      "name": "凌云·基础版",
+      "group": "cycle",
+      "trafficGB": 300,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 43,
+        "quarterly": 123,
+        "annual": 408
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": true
+    },
+    {
+      "name": "御云·高级版",
+      "group": "cycle",
+      "trafficGB": 600,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 73,
+        "quarterly": 210,
+        "annual": 696
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": true
+    },
+    {
+      "name": "年付活动包",
+      "group": "annualPack",
+      "trafficGB": 60,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 96
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": true
+    },
+    {
+      "name": "闲云·随心包",
+      "group": "traffic",
+      "trafficGB": 78,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 99
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": true
+    },
+    {
+      "name": "悠云·长享包",
+      "group": "traffic",
+      "trafficGB": 160,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 199
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": true
+    }
+  ],
+  "longTermRules": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "晚高峰不限速，单节点最高 2.5Gbps"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows、macOS、Android（官方客户端），iOS（通过 Nextin）",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "可导入 Clash",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "TikTok"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude"
+  ],
+  "coupon": {
+    "code": "dly888",
+    "rate": 0.7,
+    "discountText": "7 折",
+    "appliesTo": "所有套餐",
+    "excludes": null,
+    "limit": "一次性使用"
+  },
+  "support": null,
+  "supportHours": "7×24 小时真人即时客服，相关资讯需通过永久官网询问",
+  "refund": "需联系客服申请退款",
+  "trial": "官方不提供试用",
+  "payment": "仅支持支付宝",
+  "benchmarks": [
+    {
+      "type": "vendor-speed",
+      "title": "品牌方提供测速",
+      "when": "2026-09-23 15:13",
+      "date": "2026-09-23",
+      "regions": [
+        {
+          "region": "香港",
+          "nodes": 20,
+          "speedMBs": 22,
+          "speedMbps": 179,
+          "tlsMs": 28
+        },
+        {
+          "region": "台湾",
+          "nodes": 10,
+          "speedMBs": 24,
+          "speedMbps": 190,
+          "tlsMs": 66
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "speedMBs": 13,
+          "speedMbps": 103,
+          "tlsMs": 76
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "speedMBs": 23,
+          "speedMbps": 181,
+          "tlsMs": 69
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "speedMBs": 22,
+          "speedMbps": 178,
+          "tlsMs": 181
+        }
+      ],
+      "details": [
+        "测试工具：MiaoKo 测速机器人（32 线程），VLESS 协议",
+        "测试线路：珠海联通 9 Gbps 测试线路",
+        "测试节点：共 60 个",
+        "异常节点：日本 05、06、09 三个节点没有延迟读数，速度为 0",
+        "说明：1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国",
+    "韩国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "supported",
+    "discouraged": true,
+    "note": "资料写明第三方客户端可导入 Clash，同时注明不推荐使用订阅链接。除 Clash 外的客户端资料未说明。",
+    "howTo": "以官方客户端账号登录为主；如需 Clash 导入以官网说明为准。"
+  },
+  "clients": {
+    "clash": "yes",
+    "clash-verge": "unknown",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "unknown",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "月付门槛低",
+    "资料列明不限同时在线设备数、晚高峰不限速",
+    "优惠码适用于所有套餐（一次性使用）"
+  ],
+  "limits": [
+    "官方不提供试用，付款仅支持支付宝",
+    "周期套餐中仅凌云与御云提供季付、年付，没有半年付",
+    "品牌上线时间短",
+    "品牌方测速中日本 05、06、09 节点无读数"
+  ],
+  "audience": [
+    "预算有限、想先买一个月试用的人",
+    "用量不大想年付的人",
+    "多设备用户"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

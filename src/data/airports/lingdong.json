@@ -1,0 +1,360 @@
+{
+  "id": "AS27-01",
+  "slug": "lingdong",
+  "order": 1,
+  "name": "灵动云",
+  "shortName": "灵动云",
+  "nameEn": "LingDongYun",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "资料标注成立于 2026 年 7 月。周期套餐为 IEPL 专线配 BGP 调度，覆盖 5 个地区 60 个节点，以官方客户端为主要入口，月付 ¥20 起且可选最长三年付。",
+  "promoUrl": "https://varnexa.lingdongaff.com/#/?code=kvkETGFJ",
+  "founded": null,
+  "positioning": "主打 IEPL / IPLC 专线，全节点 1x 倍率、不限设备，月付 ¥20 起",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+  "regionCounts": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+  "lineType": "IEPL 专线 + BGP 智能调度，穿云套餐为 IPLC 专线",
+  "protocols": [
+    "Shadowsocks"
+  ],
+  "multiplier": "全节点统一 1x 倍率",
+  "plans": [
+    {
+      "name": "拂风",
+      "group": "cycle",
+      "trafficGB": 100,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 20,
+        "quarterly": 57,
+        "semiannual": 108,
+        "annual": 204,
+        "biennial": 384,
+        "triennial": 540
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": true
+    },
+    {
+      "name": "驭浪",
+      "group": "cycle",
+      "trafficGB": 300,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 50,
+        "quarterly": 142.5,
+        "semiannual": 270,
+        "annual": 510,
+        "biennial": 960,
+        "triennial": 1350
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": true
+    },
+    {
+      "name": "破晓",
+      "group": "cycle",
+      "trafficGB": 700,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 100,
+        "quarterly": 285,
+        "semiannual": 540,
+        "annual": 1020,
+        "biennial": 1920,
+        "triennial": 2700
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": true
+    },
+    {
+      "name": "凌霄",
+      "group": "cycle",
+      "trafficGB": 1500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 180,
+        "quarterly": 513,
+        "semiannual": 972,
+        "annual": 1836,
+        "biennial": 3456,
+        "triennial": 4860
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": true
+    },
+    {
+      "name": "穿云（IPLC 专线）",
+      "group": "annualPack",
+      "trafficGB": 70,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 99
+      },
+      "note": "每 30 天刷新",
+      "id": "p5",
+      "couponEligible": false
+    },
+    {
+      "name": "闲云",
+      "group": "traffic",
+      "trafficGB": 150,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 199
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": false
+    },
+    {
+      "name": "惊云",
+      "group": "traffic",
+      "trafficGB": 400,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 499
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": false
+    },
+    {
+      "name": "飞云",
+      "group": "traffic",
+      "trafficGB": 800,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 899
+      },
+      "note": null,
+      "id": "p8",
+      "couponEligible": false
+    },
+    {
+      "name": "至尊私人定制",
+      "group": "custom",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 680
+      },
+      "note": "独立带宽、专属公网 IP，约 2–3 个工作日交付；约 2–3 个工作日交付）",
+      "id": "p9",
+      "couponEligible": false
+    }
+  ],
+  "longTermRules": [
+    "季付 95 折、半年付 9 折、年付 85 折、两年付 8 折、三年付 75 折"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "月内流量用完，可购买同档重置包，价格等于该套餐月付价",
+    "穿云套餐从购买日起每 30 天刷新 70 GB",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": null,
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "关于订阅链接需要询问客服获取订阅链接最新情报",
+  "thirdPartyText": "关于第三方客户端，订阅链接支持导入兼容的第三方客户端，但是相关资讯必须通过客服渠道确认。",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO",
+    "YouTube",
+    "TikTok",
+    "Abema",
+    "Spotify"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude",
+    "Midjourney"
+  ],
+  "coupon": {
+    "code": "ld888",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": "拂风、驭浪、破晓、凌霄四档周期套餐（含长周期）",
+    "excludes": "穿云、不限时流量包、至尊私人定制",
+    "limit": null
+  },
+  "support": "Crisp 在线客服、工单、Telegram 公告频道",
+  "supportHours": "工单 24 小时内回复",
+  "refund": "可申请退款与升级补差价，具体条件以平台指引为准",
+  "trial": "无免费试用",
+  "payment": null,
+  "benchmarks": [
+    {
+      "type": "slot-latency",
+      "title": "宽带节点实测图",
+      "when": "2026-11-29，北京时间 20:00–21:00（中国测试）",
+      "date": "2026-11-29",
+      "regions": [
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 11.7,
+          "minMs": 10,
+          "maxMs": 18
+        },
+        {
+          "region": "香港",
+          "nodes": 20,
+          "responded": 20,
+          "avgMs": 27.1,
+          "minMs": 26,
+          "maxMs": 29
+        },
+        {
+          "region": "台湾",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 36.6,
+          "minMs": 34,
+          "maxMs": 39
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 48.8,
+          "minMs": 46,
+          "maxMs": 52
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 99.5,
+          "minMs": 96,
+          "maxMs": 103
+        }
+      ],
+      "details": [
+        "网络时段：晚间网络核心高峰期（黄金拥堵档）",
+        "数据来源：站长提供（灵动云官方客户端截图）",
+        "节点：60 个，覆盖 5 个地区，全部响应、零超时（100%）｜平均延迟 41.8 ms｜最低 10 ms｜最高 103 ms",
+        "统计口径：已去除重复截图、自动选择、故障转移和 DIRECT，只统计可读延迟的实际节点",
+        "推荐主力时段：19:30–22:30 晚间黄金核心高峰档，以及全天候全时段主力场景",
+        "适合人群：黄金晚高峰重度刚需族、家庭 4K / 8K 高清流媒体党、TikTok 跨境晚间直播团队、零容忍掉线的主力机场买家",
+        "使用建议：强烈适合每天晚上 8–10 点黄金时段重度冲浪、看 4K 高码率视频、开跨国视频会议或做海外直播运营的核心用户；白天没空上网、只有晚上黄金档重度使用，且对晚高峰卡顿零容忍的人，可把这组通过核心晚高峰考验的节点作为主力。",
+        "说明：数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+      ],
+      "pending": false,
+      "slot": "20:00–21:00",
+      "summary": {
+        "avgMs": 41.8,
+        "minMs": 10,
+        "maxMs": 103,
+        "nodes": 60,
+        "responded": 60
+      }
+    },
+    {
+      "type": "owner-test",
+      "title": "站长实测",
+      "when": "2026-11-10 10:54（北京时间）",
+      "date": "2026-11-10",
+      "regions": [],
+      "details": [
+        "测试工具：IPCheck.ing（Cloudflare 测速），测速服务器 NRT 东京",
+        "测试节点：日本5（出口 日本 千叶县 船桥市，Dodo K.K.，AS45691）",
+        "下载 191.43 Mbps｜上传 2.17 Mbps｜延迟 107.85 ms｜抖动 121.6 ms",
+        "满载延迟：下载 108.7 ms｜上传 106.4 ms",
+        "IPCheck 质量评估：在线视频良好｜在线游戏较差｜视频会议差",
+        "YouTube：720p 播放，连接速度 49,278 Kbps，丢帧 0/752，缓冲 41.93 秒（10:54:10）",
+        "YouTube：720p 播放，连接速度 7,416 Kbps，丢帧 4/1746，缓冲 53.43 秒（10:54:53）",
+        "连通性：IPCheck.ing 测试 23 项服务全部可用，延迟 12–61 ms",
+        "ChatGPT：实际打开确认可正常使用"
+      ],
+      "pending": false
+    },
+    {
+      "type": "owner-test",
+      "title": "站长实测",
+      "when": "2026-10-28 晚高峰（21:26–21:45）",
+      "date": "2026-10-28",
+      "regions": [],
+      "details": [
+        "测试网络：中国联通",
+        "香港：下载 10.8 Mbps / 上传 16 Mbps，延迟 84ms，抖动 6ms",
+        "新加坡：下载 13.2 Mbps / 上传 18.7 Mbps，延迟 64ms，抖动 18ms",
+        "美国：下载 7.07 Mbps / 上传 9.06 Mbps，延迟 101ms，抖动 23ms",
+        "流媒体与 AI：YouTube 香港 720p 播放顺畅；ChatGPT 香港、新加坡可用；Netflix 连接较慢",
+        "结论：适合网页、AI 与 720p 视频，不适合 1080p 以上或大文件下载"
+      ],
+      "pending": false
+    },
+    {
+      "type": "vendor-connectivity",
+      "title": "品牌方提供连通性检测",
+      "when": "2026-11-30 10:40（新加坡出口）",
+      "date": "2026-11-30",
+      "regions": [],
+      "details": [
+        "17/17 项服务可连通：Google、YouTube、GitHub、Cloudflare、Claude、ChatGPT、WeChat、Spotify、TikTok、Twitch、Apple TV+、Apple Music、YouTube Music、Gemini、Hugging Face、Meta AI、Perplexity",
+        "说明：只代表当次检测能否连通，不等于能使用付费功能"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "contact",
+    "discouraged": false,
+    "scope": "符合条件的高流量套餐",
+    "note": "订阅链接与第三方客户端导入须通过客服渠道确认；品牌概述称符合条件的高流量套餐可申请，具体门槛资料未列明。",
+    "howTo": "购买前向官方客服询问适用套餐与领取方式；默认使用官方客户端账号登录。"
+  },
+  "clients": {
+    "clash": "contact",
+    "clash-verge": "unknown",
+    "mihomo": "contact",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "unknown",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "周期套餐提供从月付到三年付共 6 种付款周期",
+    "有晚间 20:00–21:00 的全节点延迟记录与多次站长实测可查",
+    "资料列明不限速、不限同时在线设备数"
+  ],
+  "limits": [
+    "第三方订阅需客服确认，适用套餐门槛未公开",
+    "资料未列明支付方式",
+    "10 月 28 日晚高峰一次站长实测速度偏低，结论为不适合 1080p 以上或大文件下载"
+  ],
+  "audience": [
+    "晚间集中使用、先看实测记录再决定的人",
+    "愿意用官方客户端的新手",
+    "需要订阅链接且愿意先向客服确认的进阶用户"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

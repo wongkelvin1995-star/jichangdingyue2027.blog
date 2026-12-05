@@ -1,0 +1,44 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Faq from '../components/common/Faq.astro';
+import { getArticles } from '../lib/articles';
+import { SITE_NAME, SITE_URL } from '../../site.config.mjs';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return all.map((entry) => ({ params: { path: entry.data.path.replace(/^\/|\/$/g, '') }, props: { entry, all } }));
+}
+interface Props { entry: CollectionEntry<'articles'>; all: CollectionEntry<'articles'>[] }
+const { entry, all } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const section = d.path.split('/')[1] as 'articles' | 'guides' | 'troubleshooting';
+const SECTION = { articles: '文章中心', guides: '订阅知识', troubleshooting: '订阅故障' };
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const related = d.related.map((href) => ({ href, hit: all.find((a) => a.data.path === href) }));
+const sameCategory = all.filter((a) => a.id !== entry.id && a.data.category === d.category).slice(0, 4);
+const LABEL: Record<string, string> = { '/': '首页', '/subscriptions/': '订阅品牌目录', '/pricing/': '价格研究', '/finder/': '订阅智能匹配', '/compare/': '品牌比较', '/clients/': '客户端中心', '/protocols/': '协议知识', '/devices/': '设备兼容', '/reports/': '实测档案', '/tools/': '实用工具', '/faq/': '常见问题', '/methodology/': '评估标准', '/editorial-policy/': '编辑说明', '/tools/cost-calculator/': '成本计算器', '/tools/traffic-calculator/': '流量计算器', '/tools/compatibility/': '兼容性查询', '/tools/format-check/': '格式检查', '/clients/clash/': 'Clash 机场订阅', '/clients/v2rayn/': 'v2rayN 机场订阅', '/clients/v2rayng/': 'v2rayNG 订阅', '/clients/shadowrocket/': 'Shadowrocket 订阅', '/clients/clash-verge/': 'Clash Verge 订阅', '/clients/mihomo/': 'Mihomo 订阅', '/clients/sing-box/': 'sing-box 订阅', '/clients/other/': '其他客户端', '/protocols/shadowsocks/': 'SS 机场订阅', '/protocols/vless/': 'VLESS 机场订阅', '/protocols/reality/': 'REALITY 订阅', '/protocols/trojan/': 'Trojan 订阅', '/protocols/vmess/': 'VMess 订阅', '/protocols/hysteria2/': 'Hysteria2 订阅', '/subscriptions/monthly/': '月付订阅', '/subscriptions/annual/': '年付订阅', '/subscriptions/budget/': '便宜订阅', '/subscriptions/value/': '性价比订阅', '/subscriptions/dedicated/': '专线订阅', '/subscriptions/high-traffic/': '大流量订阅', '/subscriptions/pay-as-you-go/': '不限时订阅', '/devices/windows/': 'Windows 订阅', '/devices/ios/': 'iOS 订阅', '/devices/android/': '安卓订阅' };
+---
+<Base title={d.seoTitle} description={d.description} type="article" crumbs={[{ name: SECTION[section], href: `/${section}/` }, { name: d.title }]}
+  jsonLd={[{ '@type': 'Article', headline: d.title, description: d.description, datePublished: d.published, dateModified: d.updated, inLanguage: 'zh-CN', author: { '@type': 'Organization', name: d.author }, publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_URL}/apple-touch-icon.png` } }, mainEntityOfPage: `${SITE_URL}${d.path}` }]}>
+  <div class="wrap section">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <article class="prose min-w-0" data-pagefind-body>
+        <p class="sr-only" data-pagefind-meta="category">{section === 'troubleshooting' ? '故障解决' : section === 'guides' ? '订阅知识' : '原创文章'}</p>
+        <h1>{d.title}</h1>
+        <p class="sub">作者：{d.author}｜发布 {d.published}｜更新 {d.updated}｜分类：{d.category}</p>
+        {toc.length > 2 && <nav class="card" aria-label="文章目录" data-pagefind-ignore><strong>内容目录</strong><ul class="!mt-0">{toc.map((h) => <li class={h.depth === 3 ? 'ml-4' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
+        <Content />
+        {d.faq.length > 0 && <><h2>相关问答</h2><Faq items={d.faq} /></>}
+        {d.sources.length > 0 && <><h2>参考来源</h2><ul>{d.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>)}</ul></>}
+        <p class="note">内容仅供了解订阅服务使用，请遵守所在地法律法规与服务条款。发现错误请见<a href="/contact/">联系与纠错</a>。</p>
+      </article>
+      <aside class="space-y-4">
+        <div class="card"><h2 class="!text-lg">相关页面</h2><ul class="space-y-2 text-[15px]">{related.filter((r) => r.hit || LABEL[r.href]).map((r) => <li><a href={r.href}>{r.hit?.data.title ?? LABEL[r.href]}</a></li>)}</ul></div>
+        {sameCategory.length > 0 && <div class="card"><h2 class="!text-lg">同类文章</h2><ul class="space-y-2 text-[15px]">{sameCategory.map((a) => <li><a href={a.data.path}>{a.data.title}</a></li>)}</ul></div>}
+        <div class="card card-dark"><h2 class="!text-lg">按条件匹配订阅</h2><p>预算、客户端、协议，一次筛选。</p><a class="btn" href="/finder/">打开匹配工具</a></div>
+      </aside>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Logo from './Logo.astro';
+import { MAIN_NAV } from '../../lib/nav';
+const path = Astro.url.pathname;
+const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
+---
+<header class="sticky top-0 z-40 border-b border-line bg-white" data-pagefind-ignore>
+  <div class="wrap flex h-16 items-center justify-between gap-4">
+    <a href="/" class="hover:no-underline" aria-label="机场订阅2027 首页"><Logo /></a>
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="主导航">
+      {MAIN_NAV.map((n) => <a href={n.href} aria-current={current(n.href)} class="rounded-lg px-3 py-2 text-[15px] font-medium text-ink aria-[current=page]:bg-mist aria-[current=page]:text-tech">{n.label}</a>)}
+      <a href="/search/" class="btn ml-2">搜索</a>
+    </nav>
+    <details class="lg:hidden">
+      <summary class="btn btn-ghost list-none">菜单</summary>
+      <nav class="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white p-4 shadow-lg" aria-label="移动端导航">
+        <ul class="grid grid-cols-2 gap-2">
+          {[...MAIN_NAV, { href: '/finder/', label: '智能匹配' }, { href: '/search/', label: '站内搜索' }].map((n) => <li><a href={n.href} aria-current={current(n.href)} class="block rounded-lg bg-mist px-3 py-3 text-ink">{n.label}</a></li>)}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

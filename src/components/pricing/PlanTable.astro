@@ -1,0 +1,29 @@
+---
+import { CYCLE_LABEL, GROUP_LABEL, offers, couponPrice, yuan } from '../../lib/pricing';
+import type { Brand } from '../../types';
+interface Props { brand: Brand }
+const { brand } = Astro.props;
+---
+<div class="table-wrap">
+  <table class="rtable">
+    <thead><tr><th>套餐</th><th>类型</th><th>流量</th><th>价格</th><th>月均 / 每 GB</th><th>优惠后</th></tr></thead>
+    <tbody>
+      {brand.plans.map((plan) => {
+        const list = offers(plan);
+        const discounted = list.map((o) => ({ o, c: couponPrice(brand.coupon, plan, o.cycle) })).filter((x) => x.c);
+        return (
+          <tr>
+            <th scope="row">{plan.name}{plan.note && <span class="sub block font-normal">{plan.note}</span>}</th>
+            <td data-label="类型">{GROUP_LABEL[plan.group]}</td>
+            <td data-label="流量">{plan.trafficGB ? `${plan.trafficGB} GB${plan.group === 'traffic' ? ' 总量' : '/月'}` : '按需定制'}</td>
+            <td data-label="价格"><span>{list.map((o) => <span class="block">{CYCLE_LABEL[o.cycle]} <strong>{yuan(o.price)}</strong></span>)}</span></td>
+            <td data-label="月均 / 每 GB"><span>{list.map((o) => <span class="block">{o.monthly ? `${yuan(o.monthly)}/月` : '总量计费'}{o.perGB ? ` · ¥${o.perGB}/GB` : ''}</span>)}</span></td>
+            <td data-label="优惠后"><span>{discounted.length ? discounted.map((x) => <span class="block">{CYCLE_LABEL[x.o.cycle]} {yuan(x.c!.price)}{!x.c!.confirmed && '（适用范围待结算页确认）'}</span>) : plan.couponEligible === false ? '不适用' : '以结算页为准'}</span></td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+<p class="sub mt-2">价格来源：{brand.source}，核查日期 {brand.verifiedAt}。月均与每 GB 为本站按标价折算；一次性流量包按总量计算，不能与月度套餐直接比较。实付金额以结算页为准。</p>
+{brand.longTermRules.length > 0 && <ul class="sub mt-1">{brand.longTermRules.map((r) => <li>长周期：{r}</li>)}</ul>}

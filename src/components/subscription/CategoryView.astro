@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../common/PageHero.astro';
+import Status from './Status.astro';
+import { brands, verifiedAt } from '../../lib/data';
+import { CATEGORY_LINKS } from '../../lib/nav';
+import type { Category } from '../../lib/categories';
+
+interface Props { category: Category }
+const { category: c } = Astro.props;
+const rows = c.rows(brands);
+---
+<Base title={c.title} description={c.description} crumbs={[{ name: '订阅目录', href: '/subscriptions/' }, { name: c.h1 }]}>
+  <PageHero kicker="订阅分类" title={c.h1} intro={c.intro} />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">订阅分类</p>
+    <p class="note mb-5">{c.rule} 资料核查日期 {verifiedAt}，价格以结算页为准。</p>
+    <div class="table-wrap">
+      <table class="rtable">
+        <thead><tr><th>品牌</th><th>{c.columns[0]}</th><th>{c.columns[1]}</th><th>订阅政策</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row"><a href={`/subscriptions/${r.brand.slug}/`}>{r.brand.name}</a></th>
+              <td data-label={c.columns[0]}>{r.main}</td>
+              <td data-label={c.columns[1]}>{r.extra}</td>
+              <td data-label="订阅政策"><span><Status brand={r.brand} /></span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="bento mt-8">{c.tips.map((t) => <section class="card c6"><h2 class="!text-xl">{t.h}</h2><p>{t.p}</p></section>)}</div>
+    <nav class="chips mt-8" aria-label="其他分类" data-pagefind-ignore>{CATEGORY_LINKS.filter((l) => !l.href.endsWith(`/${c.slug}/`)).map((l) => <a class="chip" href={l.href}>{l.label}</a>)}<a class="chip" href="/finder/">按条件智能匹配</a></nav>
+  </div>
+</Base>

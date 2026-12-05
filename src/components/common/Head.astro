@@ -1,0 +1,13 @@
+---
+interface Props { no?: string; title: string; sub?: string; href?: string; more?: string; level?: 2 | 3; id?: string }
+const { no, title, sub, href, more = '查看全部', level = 2, id } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+<div class="head" id={id}>
+  <div class="min-w-0">
+    {no && <div class="no">{no}</div>}
+    <H>{title}</H>
+    {sub && <p class="sub mt-1">{sub}</p>}
+  </div>
+  {href && <a href={href} class="text-sm font-semibold">{more} →</a>}
+</div>

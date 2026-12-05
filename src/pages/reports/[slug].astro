@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Report from '../../components/benchmarks/Report.astro';
+import { reportBrands, hasData, slotImage } from '../../lib/data';
+import nodes from '../../data/benchmarks/lingdong-nodes.json';
+import type { Brand } from '../../types';
+
+export function getStaticPaths() {
+  return reportBrands.map((b) => ({ params: { slug: b.slug }, props: { brand: b } }));
+}
+interface Props { brand: Brand }
+const { brand: b } = Astro.props;
+const list = b.benchmarks.filter(hasData);
+const img = slotImage(b.slug);
+const slot = list.find((r) => r.type === 'slot-latency');
+const dates = list.map((r) => r.date).filter((d): d is string => Boolean(d)).sort();
+const lead = slot?.summary ? `分时段记录（${slot.slot}）：${slot.summary.responded}/${slot.summary.nodes} 节点响应，平均 ${slot.summary.avgMs} ms。` : `最新记录日期 ${dates.at(-1)}。`;
+---
+<Base title={`${b.name}机场订阅实测报告`} description={`${b.name}机场订阅实测记录共 ${list.length} 条。${lead}标注数据来源与测试时间，历史结果不代表实时状态。`} crumbs={[{ name: '订阅实测', href: '/reports/' }, { name: b.name }]} type="article">
+  <PageHero kicker={`实测档案 ${b.id}`} title={`${b.name}网络实测报告`} intro={`${lead}共 ${list.length} 条记录，按来源分别呈现。`}>
+    <p class="mt-4"><a class="btn btn-ghost" href={`/subscriptions/${b.slug}/`}>{b.name}订阅档案</a></p>
+  </PageHero>
+  <div class="wrap section space-y-5" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">实测报告</p>
+    {list.map((r) => <Report report={r} level={2} />)}
+    {b.slug === 'lingdong' && (
+      <section class="card"><h2>逐节点延迟（{nodes.date} {nodes.slot}）</h2>
+        <div class="bento">{Object.entries(nodes.regions).map(([region, v]) => <div class="c4"><h3>{region}（{v.length}）</h3><ul class="mt-2 space-y-1 text-sm">{v.map((ms, i) => <li class="flex items-center gap-2"><span class="w-16">{region}{i + 1}</span><span class="bar flex-1" aria-hidden="true"><span style={`width:${Math.round((ms / 103) * 100)}%`}></span></span><span class="w-14 text-right">{ms} ms</span></li>)}</ul></div>)}</div>
+        <p class="sub">来源：{nodes.source}</p></section>
+    )}
+    {img && (
+      <figure class="card"><h2>节点实测图（站长提供）</h2>
+        <a href={img.src}><img src={img.src} srcset={`${img.small} 640w, ${img.src} ${img.width}w`} sizes="(max-width: 900px) 100vw, 860px" width={img.width} height={img.height} loading="lazy" decoding="async" alt={`${b.name}宽带节点实测图：${slot?.slot ?? ''} 时段各地区节点延迟统计`} class="mx-auto w-full max-w-[860px] rounded-lg border border-line" /></a>
+        <figcaption class="sub">原图整理自站长提供的测试记录；图内人群建议为原图内容。点击查看大图。</figcaption></figure>
+    )}
+    <p class="note">延迟不等于下载速度，单次记录不等于长期可用率。阅读方法见<a href="/articles/how-to-read-benchmarks/">实测报告阅读指南</a>。</p>
+  </div>
+</Base>

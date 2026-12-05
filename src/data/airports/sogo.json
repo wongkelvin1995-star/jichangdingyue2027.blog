@@ -1,0 +1,231 @@
+{
+  "id": "AS27-16",
+  "slug": "sogo",
+  "order": 16,
+  "name": "Sogo云",
+  "shortName": "Sogo云",
+  "nameEn": "SOGO Cloud",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "IEPL 专线加三网 BGP 优化，VLESS 与 Shadowsocks，55 个节点。有四档不限时流量包，支持主流软路由，只能用自研客户端。",
+  "promoUrl": "https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM",
+  "founded": "2026 年",
+  "positioning": "IEPL 专线机场，入门 ¥25 含 150 GB，另有 4 档不限时流量包",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，55 个节点",
+  "regionCounts": "香港 20、台湾 5、日本 10、新加坡 10、美国 10（其他地区需联系客服增加）",
+  "lineType": "IEPL 专线 + 三网 BGP 优化",
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "基础版",
+      "group": "cycle",
+      "trafficGB": 150,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 25,
+        "quarterly": 65,
+        "semiannual": 120,
+        "annual": 250
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": null
+    },
+    {
+      "name": "优选版",
+      "group": "cycle",
+      "trafficGB": 350,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 45,
+        "quarterly": 125,
+        "semiannual": 245,
+        "annual": 485
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": null
+    },
+    {
+      "name": "强化版",
+      "group": "cycle",
+      "trafficGB": 550,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 80,
+        "quarterly": 230,
+        "semiannual": 450,
+        "annual": 850
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": null
+    },
+    {
+      "name": "顶配版",
+      "group": "cycle",
+      "trafficGB": 1100,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 150,
+        "quarterly": 440,
+        "semiannual": 870,
+        "annual": 1750
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": null
+    },
+    {
+      "name": "小包·年付版",
+      "group": "annualPack",
+      "trafficGB": 60,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 98
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": null
+    },
+    {
+      "name": "基础餐不限时版",
+      "group": "traffic",
+      "trafficGB": 120,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 120
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": null
+    },
+    {
+      "name": "优选餐不限时版",
+      "group": "traffic",
+      "trafficGB": 250,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 220
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": null
+    },
+    {
+      "name": "强化餐不限时版",
+      "group": "traffic",
+      "trafficGB": 500,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 450
+      },
+      "note": null,
+      "id": "p8",
+      "couponEligible": null
+    },
+    {
+      "name": "至尊餐不限时版",
+      "group": "traffic",
+      "trafficGB": 1000,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 850
+      },
+      "note": null,
+      "id": "p9",
+      "couponEligible": null
+    }
+  ],
+  "longTermRules": [],
+  "trafficRules": [
+    "每 30 天刷新流量",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows、macOS、iOS、Android、主流软路由",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不提供，只能使用自研官方客户端",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO Max",
+    "Hulu",
+    "YouTube Premium"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude",
+    "Midjourney"
+  ],
+  "coupon": {
+    "code": "SOGO10000",
+    "rate": 0.9,
+    "discountText": "9 折",
+    "appliesTo": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": "工单",
+  "supportHours": null,
+  "refund": "不支持退款",
+  "trial": "无免费试用",
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios",
+    "router"
+  ],
+  "subscription": {
+    "status": "official-only",
+    "discouraged": false,
+    "note": "不提供订阅链接，只能使用自研官方客户端。",
+    "howTo": "官网下载自研客户端并登录账号。"
+  },
+  "clients": {
+    "clash": "no",
+    "clash-verge": "no",
+    "mihomo": "no",
+    "v2rayn": "no",
+    "v2rayng": "no",
+    "shadowrocket": "no",
+    "sing-box": "no",
+    "flclash": "no",
+    "hiddify": "no",
+    "surge": "no",
+    "quantumult-x": "no",
+    "stash": "no",
+    "loon": "no"
+  },
+  "pros": [
+    "不限时流量包档位多",
+    "支持主流软路由",
+    "资料列明支付宝、微信、USDT"
+  ],
+  "limits": [
+    "不支持退款，无免费试用",
+    "无第三方订阅",
+    "暂无实测记录"
+  ],
+  "audience": [
+    "偶尔使用、偏好不限时包的人",
+    "能接受自研客户端的软路由用户"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

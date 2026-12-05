@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!-- 示例。请使用 Bing Webmaster Tools 实际下发的文件，放到 public/BingSiteAuth.xml -->
+<users>
+  <user>REPLACE_WITH_CODE_FROM_BING</user>
+</users>

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/common/PageHero.astro';
+import Finder from '../components/tools/Finder';
+import { brands, slim, verifiedAt } from '../lib/data';
+---
+<Base title="机场订阅智能匹配工具" description="按预算、流量、周期、系统、客户端、协议、第三方订阅与售后条件筛选机场订阅套餐，规则透明、逐条说明原因。" crumbs={[{ name: '订阅匹配' }]}>
+  <PageHero kicker="规则匹配 · 非 AI 推荐" title="机场订阅智能匹配" intro={`基于公开规则在浏览器内计算：必要条件不满足即排除，资料不足单独标为需确认。套餐资料核查于 ${verifiedAt}。`} />
+  <div class="wrap section" data-pagefind-body><p class="sr-only" data-pagefind-meta="category">实用工具</p><div data-pagefind-ignore><Finder client:load brands={slim(brands)} /></div><p class="sub mt-6">定制与独享套餐需客服报价，不参与匹配。标价不含优惠码。</p></div>
+</Base>

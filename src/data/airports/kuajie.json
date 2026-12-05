@@ -1,0 +1,230 @@
+{
+  "id": "AS27-15",
+  "slug": "kuajie",
+  "order": 15,
+  "name": "跨界云",
+  "shortName": "跨界云",
+  "nameEn": "",
+  "aliases": [
+    "跨界"
+  ],
+  "officialSite": null,
+  "summary": "资料标注成立于 2023 年。IPLC 专线，协议含 VLESS、Trojan、Shadowsocks，50 个节点，顶档每月 1800 GB。",
+  "promoUrl": "https://vip02.kuajieaff.com/#/?code=RRYaGiux",
+  "founded": "2023 年",
+  "positioning": "大流量 IPLC 专线机场，顶档每月 1800 GB 月付 ¥130，入门 ¥20 含 120 GB",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+  "regionCounts": "香港 15、台湾 5、日本 10、新加坡 10、美国 10（2026-07-19 测速图）",
+  "lineType": "IPLC 专线",
+  "protocols": [
+    "Shadowsocks",
+    "VLESS",
+    "Trojan"
+  ],
+  "multiplier": "所有节点 1x 倍率",
+  "plans": [
+    {
+      "name": "轻云 Lite",
+      "group": "cycle",
+      "trafficGB": 120,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 20,
+        "quarterly": 54,
+        "annual": 192
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": null
+    },
+    {
+      "name": "跃云 Leap",
+      "group": "cycle",
+      "trafficGB": 330,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 40,
+        "annual": 384
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": null
+    },
+    {
+      "name": "凌云 Soar",
+      "group": "cycle",
+      "trafficGB": 830,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 90,
+        "annual": 864
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": null
+    },
+    {
+      "name": "无界 Infinity",
+      "group": "cycle",
+      "trafficGB": 1800,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 130,
+        "annual": 1248
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": null
+    },
+    {
+      "name": "跨界年付版",
+      "group": "annualPack",
+      "trafficGB": 60,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 96
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": null
+    }
+  ],
+  "longTermRules": [],
+  "trafficRules": [
+    "从购买日起算每月流量",
+    "所有套餐不限速"
+  ],
+  "devices": "不限登录设备数",
+  "systemsText": "Windows 10 及以上、macOS 10.15 及以上、iOS 12.0 及以上、Android 5.0 及以上",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Hulu",
+    "HBO",
+    "Disney+",
+    "DAZN"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Gemini",
+    "Claude"
+  ],
+  "coupon": {
+    "code": "kuajie",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": null,
+    "excludes": null,
+    "limit": "新用户专享"
+  },
+  "support": "在线客服",
+  "supportHours": null,
+  "refund": "可通过工单申请，以客服答复为准",
+  "trial": null,
+  "payment": "支付宝、微信",
+  "benchmarks": [
+    {
+      "type": "vendor-speed",
+      "title": "品牌方提供测速",
+      "when": "2026-07-19 16:18",
+      "date": "2026-07-19",
+      "regions": [
+        {
+          "region": "香港",
+          "nodes": 15,
+          "speedMBs": 514,
+          "speedMbps": 4116,
+          "tlsMs": 107
+        },
+        {
+          "region": "台湾",
+          "nodes": 5,
+          "speedMBs": 68,
+          "speedMbps": 544,
+          "tlsMs": 173
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "speedMBs": 137,
+          "speedMbps": 1099,
+          "tlsMs": 137
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "speedMBs": 205,
+          "speedMbps": 1641,
+          "tlsMs": 93
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "speedMBs": 12,
+          "speedMbps": 96,
+          "tlsMs": 245
+        }
+      ],
+      "details": [
+        "测试工具：MiaoKo 测速机器人（32 线程），VLESS 协议",
+        "测试线路：珠海联通 9 Gbps 测试线路",
+        "测试节点：共 50 个",
+        "异常节点：台湾 TWN03 节点速度为 0",
+        "说明：1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "unknown",
+    "discouraged": true,
+    "note": "资料写明订阅链接不推荐使用，官方不推荐导入 Clash、小火箭等。",
+    "howTo": "以官方客户端账号登录为准。"
+  },
+  "clients": {
+    "clash": "unknown",
+    "clash-verge": "unknown",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "unknown",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "大流量档位单位成本低",
+    "协议种类较多",
+    "不限登录设备数"
+  ],
+  "limits": [
+    "多数档位没有季付或半年付",
+    "优惠码为新用户专享",
+    "付款仅列支付宝与微信"
+  ],
+  "audience": [
+    "大流量用户",
+    "想先小额试用的人"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

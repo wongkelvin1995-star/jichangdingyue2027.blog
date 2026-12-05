@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Faq from '../../components/common/Faq.astro';
+import { PROTOCOLS } from '../../data/protocols';
+import { brands } from '../../lib/data';
+import { faqBy } from '../../data/faq';
+---
+<Base title="机场订阅网络协议知识中心" description="了解机场订阅常见的 Shadowsocks、VLESS、REALITY、Trojan、VMess、Hysteria2 协议差异与客户端要求。" crumbs={[{ name: '网络协议' }]}>
+  <PageHero kicker="协议知识库" title="机场订阅网络协议" intro="协议决定客户端能否连接，但不决定线路质量，也不代表品牌提供第三方订阅。" />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">协议</p>
+    <div class="bento">{PROTOCOLS.map((p) => <article class="card c4"><h2 class="!text-lg"><a href={`/protocols/${p.slug}/`}>{p.name}</a></h2><p>{p.intro}</p><div class="foot sub">资料列出该协议的品牌：{brands.filter((b) => b.protocols.includes(p.match)).length}</div></article>)}</div>
+    <p class="mt-6">对比阅读：<a href="/articles/subscription-protocol-differences/">不同机场订阅协议有什么区别</a></p>
+    <h2 class="mb-4 mt-10">协议常见问题</h2><Faq items={faqBy('协议')} />
+  </div>
+</Base>

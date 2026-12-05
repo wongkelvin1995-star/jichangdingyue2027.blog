@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/common/PageHero.astro';
+import Faq from '../components/common/Faq.astro';
+import { brands, planCount, verifiedAt } from '../lib/data';
+import { lowestMonthly, offers, yuan, couponPrice } from '../lib/pricing';
+import { CATEGORY_LINKS } from '../lib/nav';
+import { faqBy } from '../data/faq';
+const rows = brands.map((b) => {
+  const low = lowestMonthly(b);
+  const annual = low ? offers(low.plan).find((o) => o.cycle === 'annual') : undefined;
+  const disc = low ? couponPrice(b.coupon, low.plan, 'monthly') : null;
+  return { b, low, annual, disc };
+});
+---
+<Base title="机场订阅价格与套餐比较" description={`机场订阅多少钱：${brands.length} 家品牌共 ${planCount} 个套餐条目，比较月付、年付月均、流量、优惠码与设备限制，标注核查日期。`} crumbs={[{ name: '套餐价格' }]}>
+  <PageHero kicker="订阅价格研究" title="机场订阅价格与套餐比较" intro={`数据来自站长提供的品牌资料，核查日期 ${verifiedAt}。下表比较各品牌最低月付档及同档年付。`} />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">价格研究</p>
+    <nav class="chips mb-6">{CATEGORY_LINKS.map((l) => <a class="chip" href={l.href}>{l.label}</a>)}<a class="chip" href="/tools/cost-calculator/">成本计算器</a></nav>
+    <div class="table-wrap"><table class="rtable">
+      <thead><tr><th>品牌</th><th>最低月付档</th><th>实付（月付）</th><th>优惠后</th><th>同档年付</th><th>流量重置</th><th>设备限制</th></tr></thead>
+      <tbody>{rows.map(({ b, low, annual, disc }) => (
+        <tr>
+          <th scope="row"><a href={`/subscriptions/${b.slug}/#套餐价格`}>{b.name}</a></th>
+          <td data-label="最低月付档">{low ? `${low.plan.name} · ${low.plan.trafficGB} GB` : '未列'}</td>
+          <td data-label="月付">{low ? yuan(low.price) : '—'}</td>
+          <td data-label="优惠后">{disc ? `${yuan(disc.price)}（${b.coupon!.code}${disc.confirmed ? '' : '，范围待确认'}）` : '以结算页为准'}</td>
+          <td data-label="同档年付">{annual ? `${yuan(annual.price)}（月均 ${yuan(annual.monthly!)}，¥${annual.perGB}/GB）` : '未列'}</td>
+          <td data-label="流量重置">{b.trafficRules[0]}</td>
+          <td data-label="设备限制">{b.devices ?? '资料未说明'}</td>
+        </tr>
+      ))}</tbody>
+    </table></div>
+    <div class="bento mt-8">
+      <section class="card c4"><h2 class="!text-xl">周期套餐</h2><p>按月刷新流量，可选月付或长周期。比较时看月均与每 GB 两个数字。</p></section>
+      <section class="card c4"><h2 class="!text-xl">一次性不限时包</h2><p>总量固定、用完为止。单价按总量计算，不折算为月费。<a href="/subscriptions/pay-as-you-go/">查看全部</a></p></section>
+      <section class="card c4"><h2 class="!text-xl">优惠码</h2><p>优惠常限定周期、套餐或新用户。标注“范围待确认”的，资料没有列出适用套餐。</p></section>
+    </div>
+    <h2 class="mb-4 mt-10">价格常见问题</h2>
+    <Faq items={faqBy('价格').slice(0, 4)} />
+  </div>
+</Base>

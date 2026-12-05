@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Faq from '../../components/common/Faq.astro';
+import Status from '../../components/subscription/Status.astro';
+import { CLIENTS, CLIENT_PAGES, type ClientPage } from '../../data/clients';
+import { brands, verifiedAt } from '../../lib/data';
+import { FAQ } from '../../data/faq';
+
+export function getStaticPaths() {
+  return CLIENT_PAGES.map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
+}
+interface Props { page: ClientPage }
+const { page } = Astro.props;
+const infos = page.ids.map((id) => CLIENTS.find((c) => c.id === id)!);
+const confirmed = brands.filter((b) => page.ids.some((id) => ['yes', 'plan', 'contact'].includes(b.clients[id]!)));
+const unknown = brands.filter((b) => !confirmed.includes(b) && page.ids.some((id) => b.clients[id] === 'unknown'));
+const no = brands.filter((b) => page.ids.every((id) => b.clients[id] === 'no'));
+const keyword: Record<string, string> = { clash: 'Clash机场订阅', v2rayn: 'v2rayN机场订阅', shadowrocket: 'Shadowrocket机场订阅', 'sing-box': 'sing-box机场订阅' };
+const faq = FAQ.filter((f) => keyword[page.slug] && f.q.startsWith(keyword[page.slug]!));
+---
+<Base title={page.title} description={page.description} crumbs={[{ name: '订阅客户端', href: '/clients/' }, { name: page.h1 }]}>
+  <PageHero kicker="客户端兼容性" title={page.h1} intro={page.intro} />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">客户端</p>
+    <h2 class="mb-4">资料中有明确说法的品牌</h2>
+    {confirmed.length ? (
+      <div class="bento">{confirmed.map((b) => {
+        const id = page.ids.find((i) => ['yes', 'plan', 'contact'].includes(b.clients[i]!))!;
+        return <article class="card c4"><h3><a href={`/subscriptions/${b.slug}/`}>{b.name}</a></h3><div><Status compat={b.clients[id]} /></div><p>{b.subscription.note}</p></article>;
+      })}</div>
+    ) : <p class="note">当前收录资料中没有品牌明确确认支持本页客户端。</p>}
+    <section class="card mt-6"><h2 class="!text-xl">其他品牌状态（核查 {verifiedAt}）</h2>
+      {unknown.length > 0 && <p><strong>资料不足（{unknown.length}）：</strong>{unknown.map((b, i) => <>{i > 0 && '、'}<a href={`/subscriptions/${b.slug}/`}>{b.name}</a></>)}</p>}
+      {no.length > 0 && <p><strong>仅官方客户端，不支持（{no.length}）：</strong>{no.map((b, i) => <>{i > 0 && '、'}<a href={`/subscriptions/${b.slug}/`}>{b.name}</a></>)}</p>}
+    </section>
+    <h2 class="mb-4 mt-8">客户端信息与官方渠道</h2>
+    <div class="bento">{infos.map((c) => <article class:list={['card', infos.length > 1 ? 'c4' : '']}><h3>{c.name}</h3><p>平台：{c.platforms}</p><p>订阅格式：{c.format}</p><p>协议：{c.protocols}</p><p>维护状态：{c.status}</p><div class="foot"><a href={c.official} target="_blank" rel="noopener noreferrer">{c.officialLabel} ↗</a></div></article>)}</div>
+    <div class="bento mt-8">{page.points.map((p) => <section class="card c6"><h2 class="!text-xl">{p.h}</h2><p>{p.p}</p></section>)}</div>
+    {page.article && <p class="mt-6">深入阅读：<a href={page.article.href}>{page.article.label}</a>｜<a href="/tools/format-check/">订阅格式检查</a></p>}
+    {faq.length > 0 && <div class="mt-8"><h2 class="mb-4">常见问题</h2><Faq items={faq} /></div>}
+  </div>
+</Base>

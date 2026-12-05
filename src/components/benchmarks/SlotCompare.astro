@@ -1,0 +1,22 @@
+---
+import { slotReports } from '../../lib/data';
+const max = Math.max(...slotReports.map((x) => x.report.summary!.avgMs));
+---
+<div class="table-wrap">
+  <table class="rtable">
+    <thead><tr><th>品牌</th><th>测试时段（UTC+8）</th><th>响应 / 节点</th><th>平均延迟</th><th>最低–最高</th><th>延迟条</th></tr></thead>
+    <tbody>
+      {slotReports.map(({ brand, report }) => (
+        <tr>
+          <th scope="row"><a href={`/reports/${brand.slug}/`}>{brand.name}</a></th>
+          <td data-label="时段">{report.slot}<span class="sub block">{report.date && !report.when.includes('至') ? report.date : '2026-11-30 至 12-02 之间'}</span></td>
+          <td data-label="响应 / 节点">{report.summary!.responded} / {report.summary!.nodes}</td>
+          <td data-label="平均延迟">{report.summary!.avgMs} ms</td>
+          <td data-label="最低–最高">{report.summary!.minMs}–{report.summary!.maxMs} ms</td>
+          <td data-label="延迟条"><div class="bar" style="width:150px" aria-hidden="true"><span style={`width:${Math.round((report.summary!.avgMs / max) * 100)}%`}></span></div></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="note mt-3">按测试时段先后排列，不是排名。各品牌测试时段、套餐与节点数不同，数值不能直接判定优劣；客户端节点延迟也不等于下载速度或长期在线率。</p>

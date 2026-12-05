@@ -1,0 +1,312 @@
+{
+  "id": "AS27-06",
+  "slug": "flyv",
+  "order": 6,
+  "name": "飞V",
+  "shortName": "飞V",
+  "nameEn": "FlyV",
+  "aliases": [
+    "FLYV"
+  ],
+  "officialSite": "https://flyv.site",
+  "summary": "香港与台湾为 IEPL，日本与新加坡为 IPLC / IEPL，美国为 BGP 直连优化，共 60 个节点。只使用官方客户端，不对外发放订阅链接。",
+  "promoUrl": "https://varnexa.flyvaff.com/#/?code=l8EXSlJz",
+  "founded": null,
+  "positioning": "主打专线线路和官方客户端，登录即用，不对外发放订阅链接，保护用户隐私和线路稳定",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，60个节点",
+  "regionCounts": null,
+  "lineType": "香港：IEPL 专线 x20节点；台湾：IEPL 专线 x10节点；日本：IPLC / IEPL 专线 x10节点；新加坡：IPLC / IEPL 专线 x10节点；美国：BGP 直连优化 x10节点",
+  "protocols": [
+    "Shadowsocks"
+  ],
+  "multiplier": "常规会员套餐全节点统一 1x 倍率",
+  "plans": [
+    {
+      "name": "入门方案",
+      "group": "cycle",
+      "trafficGB": 150,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 25
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": true
+    },
+    {
+      "name": "进阶方案",
+      "group": "cycle",
+      "trafficGB": 380,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 50
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": true
+    },
+    {
+      "name": "高端方案",
+      "group": "cycle",
+      "trafficGB": 800,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 110
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": true
+    },
+    {
+      "name": "商业方案",
+      "group": "cycle",
+      "trafficGB": 1800,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 190
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": true
+    },
+    {
+      "name": "年付标准轻量版",
+      "group": "annualPack",
+      "trafficGB": 65,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 99
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": false
+    },
+    {
+      "name": "单次轻量版 · 小流量包",
+      "group": "traffic",
+      "trafficGB": 130,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 189
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": false
+    },
+    {
+      "name": "单次轻量版 · 标准流量包",
+      "group": "traffic",
+      "trafficGB": 380,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 479
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": false
+    },
+    {
+      "name": "单次轻量版 · 精英流量包",
+      "group": "traffic",
+      "trafficGB": 600,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 799
+      },
+      "note": null,
+      "id": "p8",
+      "couponEligible": false
+    },
+    {
+      "name": "原生 IP · 独享黄金专线",
+      "group": "custom",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 680
+      },
+      "note": "适合 TikTok、跨境电商",
+      "id": "p9",
+      "couponEligible": false
+    }
+  ],
+  "longTermRules": [
+    "四档周期套餐均提供季付、半年付、年付、二年付、三年付",
+    "季付约为月付总价的 95%",
+    "半年付约为月付总价的 90%",
+    "年付约为月付总价的 85%"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "月内流量用完，可购买同档重置包，价格等于该套餐月付价"
+  ],
+  "devices": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+  "systemsText": "Windows、macOS、Android、iOS",
+  "usage": "官方客户端，用飞V 账号登录即可连接，分流规则已内置",
+  "subscriptionText": "不对外发放，防止订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "YouTube Premium",
+    "Prime Video",
+    "Abema",
+    "TVer"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude",
+    "Midjourney",
+    "GitHub Copilot 等"
+  ],
+  "coupon": {
+    "code": "fly20",
+    "rate": 0.8,
+    "discountText": "8 折（例如入门方案月付折后约 ¥20）",
+    "appliesTo": "入门、进阶、高端、商业四档周期套餐（含长周期）",
+    "excludes": "年付标准轻量版、不限时流量包、独享黄金专线",
+    "limit": "新用户首单专享，每个账号限用一次"
+  },
+  "support": "官网用户中心工单",
+  "supportHours": null,
+  "refund": null,
+  "trial": null,
+  "payment": null,
+  "benchmarks": [
+    {
+      "type": "slot-latency",
+      "title": "宽带节点实测图",
+      "when": "2026-11-30 至 2026-12-02 之间，北京时间 17:00–18:00（中国测试）",
+      "date": "2026-11-30",
+      "regions": [
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 11.3,
+          "minMs": 9,
+          "maxMs": 15
+        },
+        {
+          "region": "香港",
+          "nodes": 20,
+          "responded": 20,
+          "avgMs": 25.4,
+          "minMs": 23,
+          "maxMs": 34
+        },
+        {
+          "region": "台湾",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 35.3,
+          "minMs": 31,
+          "maxMs": 38
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "responded": 10,
+          "avgMs": 46.8,
+          "minMs": 45,
+          "maxMs": 52
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "responded": 9,
+          "avgMs": 99.7,
+          "minMs": 97,
+          "maxMs": 104
+        }
+      ],
+      "details": [
+        "网络时段：傍晚网络预高峰期 / 晚间网络高峰启动期",
+        "数据来源：站长提供（原套餐测试截图整理）",
+        "节点：60 个，响应 59 个，超时 1 个（美国04），响应率 98.3%｜平均延迟 39.6 ms｜最低 9 ms｜最高 104 ms",
+        "辅助策略（不计入统计）：自动选择 49 ms｜故障转移 49 ms｜DIRECT 13 ms",
+        "低延迟节点：新加坡07 9 ms、新加坡08 9 ms、新加坡04 10 ms、新加坡09 10 ms、新加坡03 11 ms、新加坡05 11 ms",
+        "高延迟节点：美国05 104 ms、美国08 103 ms、美国09 101 ms、美国06 100 ms、美国07 99 ms",
+        "推荐主力时段：17:00–20:00 下班傍晚档，以及全天候高频综合使用",
+        "适合人群：下班 / 放学第一时间冲浪族、4K 流媒体影音爱好者、实时语音 / 海外社媒运营、低延迟敏感型主力用户",
+        "使用建议：适合傍晚下班或放学后立即打开 YouTube、Netflix、Disney+ 放松的上班族与学生，傍晚衔接海外团队交接会议的跨国协作人员，以及追求高响应率与亚太低延迟的主力机场买家。",
+        "说明：数据为客户端节点延迟（ms），平均延迟只统计有读数的节点，不含超时；延迟不等于下载速度，也不代表长期在线率"
+      ],
+      "pending": false,
+      "slot": "17:00–18:00",
+      "summary": {
+        "avgMs": 39.6,
+        "minMs": 9,
+        "maxMs": 104,
+        "nodes": 60,
+        "responded": 59
+      }
+    },
+    {
+      "type": "owner-test",
+      "title": "站长实测",
+      "when": "2026-11-10 12:09（北京时间）",
+      "date": "2026-11-10",
+      "regions": [],
+      "details": [
+        "测试工具：IPCheck.ing（Cloudflare 测速），测速服务器 SIN 新加坡",
+        "测试节点：新加坡节点（出口 新加坡 South West，SOUTHEAST ASIA TELECOM(SG) PTE. LTD，AS9664）",
+        "下载 900.07 Mbps｜上传 529.03 Mbps｜延迟 23.9 ms｜抖动 2.38 ms",
+        "满载延迟：下载 35.8 ms｜上传 0 ms",
+        "IPCheck 质量评估：在线视频良好｜在线游戏一般｜视频会议良好",
+        "连通性：IPCheck.ing 测试 23 项服务全部可用，延迟 13–68 ms"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "official-only",
+    "discouraged": false,
+    "note": "订阅链接不对外发放；不支持导入 Clash、小火箭等。网上出售的所谓订阅链接均非官方渠道。",
+    "howTo": "官网用户中心下载客户端，用飞V 账号登录，分流规则已内置。"
+  },
+  "clients": {
+    "clash": "no",
+    "clash-verge": "no",
+    "mihomo": "no",
+    "v2rayn": "no",
+    "v2rayng": "no",
+    "shadowrocket": "no",
+    "sing-box": "no",
+    "flclash": "no",
+    "hiddify": "no",
+    "surge": "no",
+    "quantumult-x": "no",
+    "stash": "no",
+    "loon": "no"
+  },
+  "pros": [
+    "各地区线路类型写得较清楚",
+    "有傍晚 17:00–18:00 延迟记录与 2026-11-10 站长测速",
+    "周期套餐支持多种长周期"
+  ],
+  "limits": [
+    "无第三方订阅",
+    "长周期价格仅给出折扣比例，具体金额以结算页为准",
+    "优惠码仅限新用户首单"
+  ],
+  "audience": [
+    "接受官方客户端的主力用户",
+    "傍晚时段使用较多的人"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

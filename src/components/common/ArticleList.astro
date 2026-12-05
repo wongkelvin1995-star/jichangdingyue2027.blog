@@ -1,0 +1,9 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { list: CollectionEntry<'articles'>[]; level?: 2 | 3 }
+const { list, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+<div class="bento">
+  {list.map((a) => <article class="card c4"><span class="badge t-off self-start">{a.data.category}</span><H class="!text-lg"><a href={a.data.path} class="text-ink">{a.data.title}</a></H><p>{a.data.description}</p><div class="foot sub">更新于 {a.data.updated}</div></article>)}
+</div>

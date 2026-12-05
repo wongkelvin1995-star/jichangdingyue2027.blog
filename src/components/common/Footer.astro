@@ -1,0 +1,22 @@
+---
+import Logo from './Logo.astro';
+import { FOOTER } from '../../lib/nav';
+import { SITE_SLOGAN } from '../../../site.config.mjs';
+---
+<footer class="mt-8 bg-imperial text-slate-300" data-pagefind-ignore>
+  <div class="wrap py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
+      <Logo light />
+      <p class="text-sm">{SITE_SLOGAN}</p>
+    </div>
+    <div class="grid grid-cols-2 gap-6 py-8 lg:grid-cols-4">
+      {FOOTER.map((g) => (
+        <div>
+          <h2 class="mb-2 !text-base text-white">{g.title}</h2>
+          <ul class="space-y-1 text-sm">{g.links.map((l) => <li><a class="text-slate-300" href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="text-xs leading-6">推广披露：本站品牌购买链接为推广链接，用户经链接购买时本站可能获得佣金。资料来自站长提供的品牌资料与测试记录，价格、政策与可用性以品牌结算页和官方答复为准。请遵守所在地法律法规与各服务条款。</p>
+  </div>
+</footer>

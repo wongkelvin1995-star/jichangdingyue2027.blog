@@ -1,0 +1,12 @@
+---
+interface Props { title: string; intro: string; kicker?: string }
+const { title, intro, kicker } = Astro.props;
+---
+<div class="wrap pt-4">
+  <div class="rounded-2xl bg-imperial px-5 py-8 text-white md:px-10">
+    {kicker && <p class="text-xs font-semibold tracking-[0.14em] text-teal-300">{kicker}</p>}
+    <h1 class="mt-1">{title}</h1>
+    <p class="mt-3 max-w-3xl text-slate-200">{intro}</p>
+    <slot />
+  </div>
+</div>

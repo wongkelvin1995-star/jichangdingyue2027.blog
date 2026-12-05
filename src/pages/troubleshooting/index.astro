@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import ArticleList from '../../components/common/ArticleList.astro';
+import Faq from '../../components/common/Faq.astro';
+import { getArticles } from '../../lib/articles';
+import { faqBy } from '../../data/faq';
+const list = (await getArticles()).filter((a) => a.data.path.startsWith('/troubleshooting/'));
+---
+<Base title="机场订阅故障排查：导入、更新与连接" description="机场订阅失败、无法更新、无法导入、链接失效、节点超时与流量异常的分步排查方法与本地检查工具。" crumbs={[{ name: '订阅故障' }]}>
+  <PageHero kicker="故障中心" title="机场订阅故障排查" intro="先判断问题发生在账号、订阅链接、客户端还是节点，再对症处理。" />
+  <div class="wrap section" data-pagefind-ignore>
+    <ArticleList list={list} level={2} />
+    <p class="mt-6">辅助工具：<a href="/tools/format-check/">订阅格式本地检查</a>｜<a href="/tools/connection/">浏览器连接检测</a></p>
+    <h2 class="mb-4 mt-10">故障常见问题</h2><Faq items={faqBy('故障')} />
+  </div>
+</Base>

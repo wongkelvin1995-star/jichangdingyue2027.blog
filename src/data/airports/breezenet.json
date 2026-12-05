@@ -1,0 +1,254 @@
+{
+  "id": "AS27-03",
+  "slug": "breezenet",
+  "order": 3,
+  "name": "微风网络",
+  "shortName": "微风网络",
+  "nameEn": "Breezenet",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "全 IPLC 专线、VLESS 协议，5 个地区 53 个节点。入门档每月 200 GB，支持 Windows、macOS、Android 与 iOS（经 Nextin 登录）。",
+  "promoUrl": "https://edp01.breezenetaff.com/#/?code=x2GbcDWz",
+  "founded": null,
+  "positioning": "低单价入门机场，每 GB 成本低，不限设备、所有设备共享流量",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，53 个节点",
+  "regionCounts": "香港 14、日本 14（含直连）、新加坡 10、美国 10、台湾 5",
+  "lineType": "全 IPLC 专线",
+  "protocols": [
+    "VLESS"
+  ],
+  "multiplier": null,
+  "plans": [
+    {
+      "name": "乘风（Riding）",
+      "group": "cycle",
+      "trafficGB": 200,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 25,
+        "quarterly": 67,
+        "semiannual": 127,
+        "annual": 240
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": true
+    },
+    {
+      "name": "破风（Breaking）",
+      "group": "cycle",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 55,
+        "quarterly": 148,
+        "semiannual": 280,
+        "annual": 528
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": true
+    },
+    {
+      "name": "御风（Mastery）",
+      "group": "cycle",
+      "trafficGB": 1200,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 125,
+        "quarterly": 337,
+        "semiannual": 637,
+        "annual": 998
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": true
+    },
+    {
+      "name": "清风（Breeze）",
+      "group": "annualPack",
+      "trafficGB": 60,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 99
+      },
+      "note": "从购买日起每月自动重置",
+      "id": "p4",
+      "couponEligible": false
+    },
+    {
+      "name": "微风·不限时",
+      "group": "traffic",
+      "trafficGB": 100,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 100
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": false
+    },
+    {
+      "name": "信风·不限时",
+      "group": "traffic",
+      "trafficGB": 270,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 200
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": false
+    },
+    {
+      "name": "长风·不限时",
+      "group": "traffic",
+      "trafficGB": 570,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 370
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": false
+    }
+  ],
+  "longTermRules": [],
+  "trafficRules": [
+    "周期套餐从购买日起按月重置，未用完的流量不结转到下月",
+    "不限时流量永不过期，用完为止",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数，所有设备共用同一份流量",
+  "systemsText": "Windows 10 及以上、macOS 10.15 及以上、Android 5.0 及以上、iOS 15 及以上（iOS 通过 Nextin 登录）",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
+  "thirdPartyText": "不支持导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Disney+",
+    "HBO Max",
+    "TikTok"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude",
+    "Gemini"
+  ],
+  "coupon": {
+    "code": "weifeng90",
+    "rate": 0.9,
+    "discountText": "9 折",
+    "appliesTo": "乘风、破风、御风",
+    "excludes": "清风、微风·不限时、信风·不限时、长风·不限时",
+    "limit": null
+  },
+  "support": null,
+  "supportHours": "7×24 小时在线，夜间由 AI 客服值守",
+  "refund": null,
+  "trial": "无免费试用",
+  "payment": null,
+  "benchmarks": [
+    {
+      "type": "vendor-speed",
+      "title": "品牌方提供测速",
+      "when": "2026-07-19 18:38",
+      "date": "2026-07-19",
+      "regions": [
+        {
+          "region": "香港",
+          "nodes": 15,
+          "speedMBs": 539,
+          "speedMbps": 4309,
+          "tlsMs": 108
+        },
+        {
+          "region": "台湾",
+          "nodes": 5,
+          "speedMBs": 92,
+          "speedMbps": 734,
+          "tlsMs": 176
+        },
+        {
+          "region": "日本",
+          "nodes": 10,
+          "speedMBs": 157,
+          "speedMbps": 1257,
+          "tlsMs": 137
+        },
+        {
+          "region": "新加坡",
+          "nodes": 10,
+          "speedMBs": 287,
+          "speedMbps": 2299,
+          "tlsMs": 87
+        },
+        {
+          "region": "美国",
+          "nodes": 10,
+          "speedMBs": 13,
+          "speedMbps": 106,
+          "tlsMs": 246
+        }
+      ],
+      "details": [
+        "测试工具：MiaoKo 测速机器人（32 线程），VLESS 协议",
+        "测试线路：珠海联通 9 Gbps 测试线路",
+        "测试节点：共 50 个",
+        "异常节点：台湾 02 节点速度为 0，日本 05 节点只有 8 KB/s",
+        "说明：1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+      ],
+      "pending": false
+    }
+  ],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios"
+  ],
+  "subscription": {
+    "status": "official-only",
+    "discouraged": false,
+    "note": "2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响。",
+    "howTo": "官网下载官方客户端，账号登录；iOS 通过 Nextin 登录。"
+  },
+  "clients": {
+    "clash": "no",
+    "clash-verge": "no",
+    "mihomo": "no",
+    "v2rayn": "no",
+    "v2rayng": "no",
+    "shadowrocket": "no",
+    "sing-box": "no",
+    "flclash": "no",
+    "hiddify": "no",
+    "surge": "no",
+    "quantumult-x": "no",
+    "stash": "no",
+    "loon": "no"
+  },
+  "pros": [
+    "入门周期套餐流量较大",
+    "资料注明全节点使用住宅 IP",
+    "不限时流量包有三个档位"
+  ],
+  "limits": [
+    "新订单不提供订阅链接",
+    "测速为 2026 年 7 月品牌方提供，时间较早",
+    "优惠码不适用于年付小包和不限时包"
+  ],
+  "audience": [
+    "流量需求较大、接受官方客户端的人",
+    "家庭多设备共享流量的人"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Faq from '../../components/common/Faq.astro';
+import { TOOL_LINKS } from '../../lib/nav';
+import { faqBy } from '../../data/faq';
+---
+<Base title="机场订阅实用工具箱（12个工具）" description="机场订阅套餐匹配、品牌比较、成本与流量计算、续费日期、客户端与协议兼容查询、格式本地检查等 12 个实用工具。" crumbs={[{ name: '实用工具' }]}>
+  <PageHero kicker="订阅控制台" title="机场订阅实用工具箱" intro="计算与格式检查在浏览器本地完成，不要求你上传订阅链接、密码或 Token。" />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">实用工具</p>
+    <div class="bento">{TOOL_LINKS.map((t, i) => <article class="card c4"><span class="file-no">TOOL-{String(i + 1).padStart(2, '0')}</span><h2 class="!text-lg"><a href={t.href}>{t.label}</a></h2><p>{t.desc}</p></article>)}</div>
+    <h2 class="mb-4 mt-10">流量与计费常见问题</h2>
+    <Faq items={faqBy('价格').slice(4)} />
+  </div>
+</Base>

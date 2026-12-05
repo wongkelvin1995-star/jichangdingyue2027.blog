@@ -1,0 +1,232 @@
+{
+  "id": "AS27-12",
+  "slug": "quanqiu",
+  "order": 12,
+  "name": "全球云",
+  "shortName": "全球云",
+  "nameEn": "",
+  "aliases": [],
+  "officialSite": null,
+  "summary": "BGP 智能优化加专线出口（轻量版为全 IPLC），VLESS 与 Shadowsocks，60 个节点。周期套餐月付 ¥20 起，长周期折扣最低三年付 6 折。",
+  "promoUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=DY5IJGU0",
+  "founded": "2026 年",
+  "positioning": "大流量机场，入门月付 ¥20 含 120 GB，顶档每月 1500 GB",
+  "regionsText": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+  "regionCounts": "香港 20、台湾 10、日本 10、新加坡 10、美国 10（其他地区需联系客服增加）",
+  "lineType": "BGP 智能优化 + 专线出口；轻量版为 IPLC 专线",
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "multiplier": "全节点 1x 倍率",
+  "plans": [
+    {
+      "name": "入门方案",
+      "group": "cycle",
+      "trafficGB": 120,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 20,
+        "quarterly": 54,
+        "semiannual": 102,
+        "annual": 192
+      },
+      "note": null,
+      "id": "p1",
+      "couponEligible": null
+    },
+    {
+      "name": "进阶方案",
+      "group": "cycle",
+      "trafficGB": 300,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 40,
+        "quarterly": 108,
+        "semiannual": 204,
+        "annual": 384
+      },
+      "note": null,
+      "id": "p2",
+      "couponEligible": null
+    },
+    {
+      "name": "高端方案",
+      "group": "cycle",
+      "trafficGB": 700,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 100,
+        "quarterly": 270,
+        "semiannual": 510,
+        "annual": 960
+      },
+      "note": null,
+      "id": "p3",
+      "couponEligible": null
+    },
+    {
+      "name": "商业方案",
+      "group": "cycle",
+      "trafficGB": 1500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 180,
+        "quarterly": 486,
+        "semiannual": 918,
+        "annual": 1728
+      },
+      "note": null,
+      "id": "p4",
+      "couponEligible": null
+    },
+    {
+      "name": "轻量版（全 IPLC 专线）",
+      "group": "annualPack",
+      "trafficGB": 59,
+      "monthlyAllowance": true,
+      "prices": {
+        "annual": 99
+      },
+      "note": null,
+      "id": "p5",
+      "couponEligible": null
+    },
+    {
+      "name": "不限时轻量包",
+      "group": "traffic",
+      "trafficGB": 100,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 100
+      },
+      "note": null,
+      "id": "p6",
+      "couponEligible": null
+    },
+    {
+      "name": "不限时标准包",
+      "group": "traffic",
+      "trafficGB": 400,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 360
+      },
+      "note": null,
+      "id": "p7",
+      "couponEligible": null
+    },
+    {
+      "name": "不限时大容量包",
+      "group": "traffic",
+      "trafficGB": 800,
+      "monthlyAllowance": false,
+      "prices": {
+        "once": 700
+      },
+      "note": null,
+      "id": "p8",
+      "couponEligible": null
+    },
+    {
+      "name": "独享私人专线节点",
+      "group": "custom",
+      "trafficGB": 500,
+      "monthlyAllowance": true,
+      "prices": {
+        "monthly": 680
+      },
+      "note": "独立带宽、独立公网 IP，约 2–3 个工作日交付；约 2–3 个工作日交付）",
+      "id": "p9",
+      "couponEligible": false
+    }
+  ],
+  "longTermRules": [
+    "季付 9 折、半年付 85 折、年付 8 折、两年付 7 折、三年付 6 折"
+  ],
+  "trafficRules": [
+    "未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "devices": "不限同时在线设备数",
+  "systemsText": "Windows、macOS、iOS、Android、路由器",
+  "usage": "官方客户端，账号登录即可连接",
+  "subscriptionText": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+  "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+  "streaming": [
+    "Netflix",
+    "Hulu",
+    "HBO",
+    "Disney+",
+    "DAZN"
+  ],
+  "ai": [
+    "ChatGPT",
+    "Claude"
+  ],
+  "coupon": {
+    "code": "qq88",
+    "rate": 0.8,
+    "discountText": "8 折",
+    "appliesTo": null,
+    "excludes": "独享私人专线节点",
+    "limit": null
+  },
+  "support": "工单、Telegram",
+  "supportHours": "7×24 小时",
+  "refund": "以客服答复为准",
+  "trial": null,
+  "payment": "支付宝、微信、USDT",
+  "benchmarks": [],
+  "regions": [
+    "香港",
+    "台湾",
+    "日本",
+    "新加坡",
+    "美国"
+  ],
+  "os": [
+    "windows",
+    "macos",
+    "android",
+    "ios",
+    "router"
+  ],
+  "subscription": {
+    "status": "unknown",
+    "discouraged": true,
+    "note": "资料写明订阅链接不推荐使用，官方不推荐导入 Clash、小火箭等。",
+    "howTo": "以官方客户端账号登录为准。"
+  },
+  "clients": {
+    "clash": "unknown",
+    "clash-verge": "unknown",
+    "mihomo": "unknown",
+    "v2rayn": "unknown",
+    "v2rayng": "unknown",
+    "shadowrocket": "unknown",
+    "sing-box": "unknown",
+    "flclash": "unknown",
+    "hiddify": "unknown",
+    "surge": "unknown",
+    "quantumult-x": "unknown",
+    "stash": "unknown",
+    "loon": "unknown"
+  },
+  "pros": [
+    "长周期折扣档位多",
+    "客户端资料列有路由器",
+    "有独享私人专线可选"
+  ],
+  "limits": [
+    "暂无实测记录",
+    "第三方订阅情况无法确认",
+    "退款以客服答复为准"
+  ],
+  "audience": [
+    "流量需求大的人",
+    "需要独享线路的人"
+  ],
+  "source": "站长提供的品牌资料",
+  "verifiedAt": "2026-12-03"
+}

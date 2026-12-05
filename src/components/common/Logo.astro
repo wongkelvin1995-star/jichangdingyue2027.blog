@@ -1,0 +1,11 @@
+---
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<span class="inline-flex items-center gap-2.5">
+  <img src="/favicon.svg" alt="" width="36" height="36" />
+  <span class="leading-tight">
+    <span class:list={['block text-lg font-extrabold', light ? 'text-white' : 'text-imperial']}>机场订阅2027</span>
+    <span class:list={['block text-[11px] tracking-wider', light ? 'text-slate-300' : 'text-muted']}>AIRPORT SUBSCRIPTION</span>
+  </span>
+</span>

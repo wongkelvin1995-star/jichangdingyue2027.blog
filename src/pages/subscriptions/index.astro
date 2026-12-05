@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Head from '../../components/common/Head.astro';
+import BrandCard from '../../components/subscription/BrandCard.astro';
+import Matrix from '../../components/compatibility/Matrix.astro';
+import { brands, thirdParty, officialOnly, unconfirmed, verifiedAt } from '../../lib/data';
+import { CATEGORY_LINKS } from '../../lib/nav';
+import { SITE_URL } from '../../../site.config.mjs';
+---
+<Base title="机场订阅推荐与订阅品牌目录（20家）" description={`机场订阅推荐目录：${brands.length} 家品牌的订阅档案、最低月付、协议与订阅政策，区分编辑精选、第三方订阅兼容与实测记录三类榜单。`} crumbs={[{ name: '订阅目录' }]}
+  jsonLd={[{ '@type': 'ItemList', name: '编辑精选机场订阅品牌', itemListElement: brands.map((b) => ({ '@type': 'ListItem', position: b.order, name: b.name, url: `${SITE_URL}/subscriptions/${b.slug}/` })) }]}>
+  <PageHero kicker="订阅品牌目录" title="机场订阅推荐与品牌订阅档案" intro={`收录 ${brands.length} 家品牌。其中资料写明可用或可申请第三方订阅的有 ${thirdParty.length} 家，仅官方客户端 ${officialOnly.length} 家，无法确认 ${unconfirmed.length} 家。`} />
+  <div class="wrap section" data-pagefind-body>
+    <p class="note mb-6">下方编辑精选榜是站长指定的固定推荐顺序（灵动云为首要编辑推荐），不是测速或性能排名；各品牌购买链接为推广链接。资料核查日期 {verifiedAt}。</p>
+    <nav class="chips mb-8">{CATEGORY_LINKS.map((l) => <a class="chip" href={l.href}>{l.label}</a>)}</nav>
+    <Head title="编辑精选推荐榜" sub="固定编辑顺序" id="editorial" />
+    <div class="bento">{brands.map((b) => <div class="c4 grid"><BrandCard brand={b} rank /></div>)}</div>
+    <div class="mt-12" id="third-party"><Head title="第三方订阅兼容榜" sub="只收资料中有明确第三方订阅或申请说明的品牌；顺序沿用编辑顺序" /><Matrix list={thirdParty} /></div>
+    <div class="mt-12"><Head title="实测数据另行陈列" sub="按测试时间展示，不做跨时段排名" href="/reports/" more="查看实测档案" /></div>
+  </div>
+</Base>

@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/common/PageHero.astro';
+---
+<Base title="站内搜索" description="搜索机场订阅品牌、套餐、客户端、协议、节点地区、文章、故障与常见问题。" noindex crumbs={[{ name: '站内搜索' }]}>
+  <PageHero title="站内搜索" intro="支持品牌中英文名、套餐名、客户端、协议、地区和问题关键词。" />
+  <div class="wrap section">
+    <form id="search-form" action="/search/" method="get" role="search" class="flex flex-wrap gap-2">
+      <label class="field min-w-0 flex-1"><span class="sr-only">搜索关键词</span><input id="q" name="q" type="search" placeholder="例如：梯子云、Clash、年付、订阅更新失败" autocomplete="off" /></label>
+      <button class="btn" type="submit">搜索</button>
+    </form>
+    <div id="filters" class="chips mt-4"></div>
+    <p id="status" class="sub mt-3" role="status" aria-live="polite"></p>
+    <ol id="results" class="mt-4 space-y-3"></ol>
+    <button id="more" type="button" class="btn btn-ghost mt-4" hidden>显示更多</button>
+  </div>
+</Base>
+<script>
+  interface Data { url: string; excerpt: string; meta: { title?: string; category?: string } }
+  interface Pf { init(): Promise<void>; search(q: string): Promise<{ results: { data(): Promise<Data> }[] }> }
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const status = document.querySelector<HTMLElement>('#status')!;
+  const list = document.querySelector<HTMLOListElement>('#results')!;
+  const filters = document.querySelector<HTMLElement>('#filters')!;
+  const more = document.querySelector<HTMLButtonElement>('#more')!;
+  let engine: Pf | null = null;
+  let items: Data[] = [];
+  let active = '全部';
+  let limit = 20;
+  let run = 0;
+
+  async function load() {
+    if (engine) return engine;
+    const path = '/pagefind/pagefind.js';
+    engine = (await import(/* @vite-ignore */ path)) as Pf;
+    await engine.init();
+    return engine;
+  }
+
+  function draw() {
+    const cats = ['全部', ...new Set(items.map((i) => i.meta.category ?? '其他'))];
+    filters.replaceChildren(...(items.length ? cats : []).map((c) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `btn ${c === active ? '' : 'btn-ghost'}`;
+      b.textContent = `${c}（${c === '全部' ? items.length : items.filter((i) => (i.meta.category ?? '其他') === c).length}）`;
+      b.setAttribute('aria-pressed', String(c === active));
+      b.onclick = () => { active = c; limit = 20; draw(); };
+      return b;
+    }));
+    const shown = items.filter((i) => active === '全部' || (i.meta.category ?? '其他') === active);
+    list.replaceChildren(...shown.slice(0, limit).map((d) => {
+      const li = document.createElement('li');
+      li.className = 'card';
+      const a = document.createElement('a');
+      a.href = d.url;
+      a.textContent = d.meta.title ?? d.url;
+      a.className = 'text-lg font-semibold';
+      const tag = document.createElement('span');
+      tag.className = 'badge t-off self-start';
+      tag.textContent = d.meta.category ?? '其他';
+      const p = document.createElement('p');
+      p.innerHTML = d.excerpt; // Pagefind 输出已转义，仅含 <mark>
+      li.append(tag, a, p);
+      return li;
+    }));
+    more.hidden = shown.length <= limit;
+  }
+
+  async function search(q: string) {
+    const id = ++run;
+    items = [];
+    active = '全部';
+    limit = 20;
+    if (!q.trim()) { status.textContent = '请输入关键词。'; draw(); return; }
+    status.textContent = '搜索中…';
+    try {
+      const pf = await load();
+      const found = await pf.search(q.trim());
+      const data = await Promise.all(found.results.slice(0, 60).map((r) => r.data()));
+      if (id !== run) return;
+      items = data;
+      status.textContent = data.length ? `找到 ${found.results.length} 条结果，按相关性排序。` : '没有找到结果，试试更短的关键词。';
+    } catch {
+      status.textContent = '搜索索引未能加载。本地开发模式下需先执行 npm run build。';
+    }
+    draw();
+  }
+
+  document.querySelector('#search-form')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    history.replaceState(null, '', `/search/?q=${encodeURIComponent(input.value)}`);
+    void search(input.value);
+  });
+  more.addEventListener('click', () => { limit += 20; draw(); });
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  void search(input.value);
+</script>

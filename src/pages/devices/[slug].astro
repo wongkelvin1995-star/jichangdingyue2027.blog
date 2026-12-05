@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/common/PageHero.astro';
+import Status from '../../components/subscription/Status.astro';
+import { DEVICES, type DevicePage } from '../../data/devices';
+import { CLIENTS } from '../../data/clients';
+import { brands, verifiedAt } from '../../lib/data';
+
+export function getStaticPaths() {
+  return DEVICES.map((d) => ({ params: { slug: d.slug }, props: { page: d } }));
+}
+interface Props { page: DevicePage }
+const { page: d } = Astro.props;
+const yes = brands.filter((b) => b.os.includes(d.os));
+const unknown = brands.filter((b) => !b.os.length);
+const clients = CLIENTS.filter((c) => c.os.includes(d.os));
+---
+<Base title={d.title} description={d.description} crumbs={[{ name: '设备兼容', href: '/devices/' }, { name: d.name }]}>
+  <PageHero kicker="设备中心" title={d.h1} intro={d.intro} />
+  <div class="wrap section" data-pagefind-body>
+    <p class="sr-only" data-pagefind-meta="category">设备</p>
+    <h2 class="mb-4">资料列明支持 {d.name} 的品牌（{yes.length}）</h2>
+    <div class="table-wrap"><table class="rtable"><thead><tr><th>品牌</th><th>订阅政策</th><th>支持系统原文</th><th>设备限制</th></tr></thead>
+      <tbody>{yes.map((b) => <tr><th scope="row"><a href={`/subscriptions/${b.slug}/`}>{b.name}</a></th><td data-label="订阅政策"><span><Status brand={b} /></span></td><td data-label="支持系统">{b.systemsText ?? '见品牌概述'}</td><td data-label="设备限制">{b.devices ?? '资料未说明'}</td></tr>)}</tbody></table></div>
+    {unknown.length > 0 && <p class="note mt-4">支持系统资料未说明：{unknown.map((b) => b.name).join('、')}。核查日期 {verifiedAt}。</p>}
+    <h2 class="mb-4 mt-8">{d.name} 常见第三方客户端</h2>
+    <div class="bento">{clients.map((c) => <article class="card c4"><h3>{c.name}</h3><p>{c.status}</p><div class="foot"><a href={c.official} target="_blank" rel="noopener noreferrer">{c.officialLabel} ↗</a></div></article>)}</div>
+    <section class="card mt-8"><h2 class="!text-xl">使用提示</h2><ul class="list-disc pl-5">{d.tips.map((t) => <li>{t}</li>)}</ul>{d.article && <p>延伸阅读：<a href={d.article.href}>{d.article.label}</a></p>}</section>
+  </div>
+</Base>
